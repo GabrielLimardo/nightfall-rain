@@ -34,7 +34,7 @@ Las estadísticas de sueño son una estimación según el uso de la pantalla, no
 ## Imágenes
 - Ícono 512 × 512: [`img/icono-512.png`](img/icono-512.png)
 - Gráfico destacado 1024 × 500: [`img/grafico-destacado.png`](img/grafico-destacado.png)
-- Capturas del teléfono: en `img/capturas/` cuando estén (y listadas en `capturas.json`).
+- Capturas del teléfono (720 px de ancho, sin barra de estado, válidas para Play): `img/capturas/1-inicio.png` … `5-calculadora.png`.
 
 ## Enlaces
 - Página de la app: https://gabriellimardo.github.io/lluvia-nocturna/
