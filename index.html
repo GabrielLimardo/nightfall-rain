@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lluvia Nocturna · Lluvia para dormir y despertador por ciclos</title>
+<meta name="description" content="App para Android: sonidos de lluvia para dormir, temporizador, mezclas y un despertador que suena al final de un ciclo de sueño. Sin anuncios, sin cuentas y sin internet.">
+<link rel="icon" type="image/png" href="img/icono-512.png">
+<style>
+  :root { --bg: #0B1118; --bg2: #121B25; --fg: #DFE7EE; --muted: #8A9BAB; --accent: #8FC3E6; --line: #2A3A4B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; }
+  .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .hero img { width: 112px; height: 112px; border-radius: 26px; border: 1px solid var(--line); }
+  h1 { font-family: Georgia, serif; font-weight: normal; font-size: 40px; margin: 0; line-height: 1.15; }
+  .tag { color: var(--muted); margin: 6px 0 0; font-size: 18px; }
+  .banner { width: 100%; border-radius: 14px; border: 1px solid var(--line); margin: 28px 0 8px; display: block; }
+  h2 { font-size: 20px; color: var(--accent); margin-top: 36px; }
+  ul.features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  ul.features li { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  ul.features b { display: block; color: var(--fg); margin-bottom: 2px; }
+  ul.features span { color: var(--muted); font-size: 15px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  .note { color: var(--muted); font-size: 14px; }
+  .pill { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; margin: 4px 6px 0 0; color: var(--fg); background: var(--bg2); text-decoration: none; }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="img/icono-512.png" alt="Ícono de Lluvia Nocturna: una nube con gotas de lluvia">
+    <div>
+      <h1>Lluvia Nocturna</h1>
+      <p class="tag">Duérmete con la lluvia y despierta al final de un ciclo de sueño.</p>
+      <p>
+        <span class="pill">Android 8 o superior</span>
+        <span class="pill">Sin anuncios</span>
+        <span class="pill">Sin cuentas</span>
+        <span class="pill">Sin internet</span>
+      </p>
+    </div>
+  </div>
+
+  <img class="banner" src="img/grafico-destacado.png" alt="Lluvia Nocturna: lluvia para dormir y un despertador que respeta tus ciclos de sueño">
+
+  <p>Lluvia Nocturna tiene más de 30 sonidos para dormir: lluvia suave, tormentas, lluvia en el techo, en la ventana
+  o en una carpa, grabaciones reales y ruidos como el rosa, el marrón, el blanco, el ventilador, el mar, la fogata o los grillos.
+  Pones un temporizador y el sonido se apaga poco a poco. Por la mañana, el despertador suena con tu tono de alarma
+  y, si quieres, al final del último ciclo de sueño antes de la hora que elijas.</p>
+
+  <h2>Qué hace</h2>
+  <ul class="features">
+    <li><b>Lluvia para dormir</b><span>Más de 30 sonidos, sintetizados y grabados, con temporizador que baja el volumen poco a poco.</span></li>
+    <li><b>Mezclas</b><span>Combina capas (lluvia, truenos, fogata…), cada una con su volumen, y guárdalas.</span></li>
+    <li><b>Despertador por ciclos</b><span>Eliges la hora máxima y suena al terminar el último ciclo de sueño antes de esa hora.</span></li>
+    <li><b>Alarma de verdad</b><span>Con tu tono de alarma, sube de volumen, vibra, se pospone y suena aunque el móvil esté en silencio.</span></li>
+    <li><b>Anoche</b><span>Cuánto dormiste, si te dormiste con la lluvia sonando y si despertaste al final de un ciclo.</span></li>
+    <li><b>Estadísticas de sueño</b><span>Promedio, regularidad, deuda de sueño y comparación de noches con y sin lluvia.</span></li>
+    <li><b>Calculadora de ciclos</b><span>A qué hora acostarte o despertarte según tu edad y lo que tardas en dormirte.</span></li>
+    <li><b>Empieza sola</b><span>La lluvia puede arrancar cada noche a la hora que elijas.</span></li>
+    <li><b>Atajos</b><span>Widget, botón en Ajustes rápidos, “Ok Google” y comandos de voz en español.</span></li>
+    <li><b>Pantalla negra</b><span>Con un reloj muy tenue que cambia de sitio, ideal para pantallas OLED.</span></li>
+  </ul>
+
+  <h2>Capturas</h2>
+  <div class="shots" id="shots"></div>
+  <p class="note" id="shots-note">Las capturas de la app se publicarán aquí junto con la ficha de Google Play.</p>
+
+  <h2>Privacidad</h2>
+  <p>Todo se queda en tu teléfono: la app no usa internet y no envía datos a nadie. Las estadísticas de sueño se
+  estiman a partir de cuándo se enciende y se apaga la pantalla, solo si das el permiso de «Acceso al uso»; la app no
+  ve qué apps usas. Son una estimación, no un dispositivo médico.</p>
+  <p><a class="pill" href="privacidad.html">Leer la política de privacidad</a></p>
+
+  <h2>Sonidos grabados</h2>
+  <p class="note">Las grabaciones vienen de Wikimedia Commons. Las que tienen licencia CC BY o CC BY-SA se citan con autor
+  y licencia dentro de la app, en Ajustes › Créditos.</p>
+
+  <footer>
+    Lluvia Nocturna · App para Android ·
+    <a href="privacidad.html">Política de privacidad</a> ·
+    <a href="https://github.com/GabrielLimardo/lluvia-nocturna/issues">Contacto y sugerencias</a>
+  </footer>
+</main>
+<script>
+  // Las capturas se listan en capturas.json (["img/capturas/1.png", ...]); si no hay, se deja el aviso.
+  fetch("capturas.json").then(r => r.ok ? r.json() : []).then(list => {
+    if (!Array.isArray(list) || list.length === 0) return;
+    const box = document.getElementById("shots");
+    for (const src of list) {
+      const img = document.createElement("img");
+      img.src = src; img.alt = "Captura de Lluvia Nocturna"; img.loading = "lazy";
+      box.appendChild(img);
+    }
+    document.getElementById("shots-note").remove();
+  }).catch(() => {});
+</script>
+</body>
+</html>
