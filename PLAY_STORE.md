@@ -18,7 +18,7 @@ Te toca a vos:
 - [ ] Cuenta de desarrollador verificada (paso 1).
 - [ ] Llave de firma y `keystore.properties` (paso 2).
 - [ ] Pegar en Play el enlace a la política de privacidad (paso 5).
-- [ ] Capturas del teléfono (paso 7).
+- [x] Capturas del teléfono en inglés y en español (paso 7).
 - [ ] Prueba cerrada: 12 testers durante 14 días seguidos (paso 8).
 - [ ] Probar en el S25 la alarma y una noche real con Acceso al uso.
 
@@ -106,6 +106,10 @@ Las grabaciones CC BY y CC BY-SA aparecen con autor y licencia en Ajustes › Cr
 ## 7. Recursos gráficos
 - **Ícono 512 × 512:** `play/icono-512.png`.
 - **Gráfico destacado 1024 × 500:** `play/grafico-destacado-1024x500.png`.
+- **Capturas ya listas (5 por idioma):**
+  - Inglés (ficha por defecto, en-US): `play/promo-en/` (1080 × 1920, con título) o `play/capturas-en/` (crudas).
+  - Español: `play/promo/` o `play/capturas/`.
+  - Alemán, italiano, francés y portugués: si no se suben capturas propias, Play muestra las de la ficha por defecto (inglés).
 - **Capturas del teléfono:** mínimo 2, mejor 4 a 6, en vertical. Se sacan con encendido + bajar volumen. Sugeridas:
   1. Inicio sonando, con la cuenta atrás.
   2. Sonidos.
