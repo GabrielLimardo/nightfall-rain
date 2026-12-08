@@ -3,7 +3,7 @@
 Publicarla es lo que permite decir **"Ok Google, pon tormenta en Nightfall Rain"** en una sola frase
 (Google solo activa esas acciones para apps publicadas en Play).
 
-## Estado (2026-12-07, versión 2.2 / versionCode 4)
+## Estado (2026-12-08, versión 2.4 / versionCode 6)
 
 Ya hecho:
 - [x] `targetSdk 36` (Android 16): Play lo exige a las apps nuevas desde el 31-08-2026.
@@ -58,36 +58,15 @@ Sale en `app/build/outputs/bundle/release/app-release.aab`. Ese es el archivo qu
 **Cada subida necesita un `versionCode` mayor** (`app/build.gradle.kts`).
 
 ## 4. Ficha de la tienda
-**Nombre:** Nightfall Rain
-
-**Descripción corta (máx. 80 caracteres):**
-Lluvia para dormir, temporizador y un despertador que respeta tus ciclos.
-
-**Descripción completa:**
-Duérmete con el sonido de la lluvia y despierta al final de un ciclo de sueño.
-
-Más de 30 sonidos: lluvia suave, tormentas, lluvia en el techo, en la ventana o en una carpa, grabaciones reales
-y ruidos para dormir (rosa, marrón, blanco, ventilador, mar, fogata y grillos).
-
-• Temporizador que apaga el sonido poco a poco.
-• Mezclas: combina capas, cada una con su volumen, y guárdalas.
-• La lluvia puede empezar sola cada noche a la hora que elijas.
-• Despertador con tu tono de alarma favorito: sube de volumen poco a poco, vibra, se puede posponer y suena aunque el móvil esté en silencio.
-• Despertar por ciclos: pon la hora máxima y la alarma suena al final del último ciclo de sueño antes de esa hora.
-• Calculadora de ciclos: a qué hora acostarte o despertarte, según tu edad.
-• Estadísticas de sueño: cuánto dormiste, si te dormiste con la lluvia sonando, despertares, regularidad y deuda de sueño.
-• Pantalla negra para dormir, ideal para pantallas OLED.
-• Widget, botón en Ajustes rápidos y comandos de voz en español.
-• Se detiene si se desconectan los auriculares.
-
-Sin anuncios, sin cuentas y sin internet: todo se queda en tu teléfono.
-Las estadísticas de sueño son una estimación según el uso de la pantalla, no un dispositivo médico.
+Los textos están en **`play/ficha-tienda.md`**, en 6 idiomas: inglés (predeterminado), español, alemán, italiano, francés y portugués.
+Ese archivo también explica cómo cargarlos en Play Console.
 
 **Categoría:** Salud y bienestar
 **Etiquetas sugeridas:** sueño, relajación, ruido blanco, despertador
 
 ## 5. Política de privacidad
-Está publicada en el sitio de la app (GitHub Pages; el enlace exacto está en `play/README.md`).
+Está publicada en inglés en https://gabriellimardo.github.io/nightfall-rain/privacy.html y en español en
+https://gabriellimardo.github.io/nightfall-rain/privacidad.html (cada una enlaza a la otra). En Play pega la de inglés.
 El contacto es la página de "Issues" del repositorio, así no se publica ningún correo.
 Pegá el enlace en Play Console → Contenido de la app → Política de privacidad.
 
