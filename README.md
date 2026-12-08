@@ -1,210 +1,247 @@
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
 <p align="center">
-  <img src="img/grafico-destacado.png" alt="Nightfall Rain: lluvia para dormir y un despertador que respeta tus ciclos de sueño" width="720">
+  <img src="img/grafico-destacado.png" alt="Nightfall Rain: rain sounds to sleep and an alarm that respects your sleep cycles" width="720">
 </p>
 
 <p align="center">
   <a href="https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk">
-    <img src="https://img.shields.io/badge/Descargar%20APK-Android%208%2B-8FC3E6?style=for-the-badge&logo=android&logoColor=white&labelColor=0B1118" alt="Descargar APK para Android 8 o superior">
+    <img src="https://img.shields.io/badge/Download%20APK-Android%208%2B-8FC3E6?style=for-the-badge&logo=android&logoColor=white&labelColor=0B1118" alt="Download the APK for Android 8 or later">
   </a>
 </p>
 
 <p align="center">
-  <b>Duérmete con la lluvia y despierta al final de un ciclo de sueño.</b><br>
-  Sin anuncios · Sin cuentas · Sin internet · Todo se queda en tu teléfono
+  <img src="https://img.shields.io/github/v/release/GabrielLimardo/nightfall-rain?label=version&color=8FC3E6&labelColor=0B1118" alt="Version">
+  <img src="https://img.shields.io/github/downloads/GabrielLimardo/nightfall-rain/total?label=downloads&color=8FC3E6&labelColor=0B1118" alt="Downloads">
+  <img src="https://img.shields.io/badge/languages-6-8FC3E6?labelColor=0B1118" alt="6 languages">
+  <img src="https://img.shields.io/badge/ads-none-8FC3E6?labelColor=0B1118" alt="No ads">
 </p>
 
 <p align="center">
-  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk">Descarga directa</a> ·
-  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases">Todas las versiones</a> ·
-  <a href="https://gabriellimardo.github.io/nightfall-rain/">Página web</a> ·
-  <a href="https://gabriellimardo.github.io/nightfall-rain/privacidad.html">Privacidad</a>
+  <b>Fall asleep to the rain and wake up at the end of a sleep cycle.</b><br>
+  No ads · No accounts · No internet · Everything stays on your phone
+</p>
+
+<p align="center">
+  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk">Direct download</a> ·
+  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases">All versions</a> ·
+  <a href="https://gabriellimardo.github.io/nightfall-rain/">Website</a> ·
+  <a href="https://gabriellimardo.github.io/nightfall-rain/privacy.html">Privacy</a>
 </p>
 
 ---
 
-## Contenido
-- [Capturas](#capturas)
-- [Qué hace](#qué-hace)
-- [Instalar](#instalar)
-- [Cómo se usa](#cómo-se-usa)
-- [Permisos y por qué](#permisos-y-por-qué)
-- [Privacidad](#privacidad)
-- [Preguntas frecuentes](#preguntas-frecuentes)
-- [Créditos de los sonidos](#créditos-de-los-sonidos)
-- [Versiones](#versiones)
+## Contents
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Waking up by cycles](#waking-up-by-cycles)
+- [Languages](#languages)
+- [Install](#install)
+- [How to use it](#how-to-use-it)
+- [Permissions and why](#permissions-and-why)
+- [Privacy](#privacy)
+- [FAQ](#faq)
+- [Sound credits](#sound-credits)
+- [Versions](#versions)
 
-## Capturas
+## Screenshots
 
-| Inicio | Sonidos | Mezclas | Despertador | Calculadora |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="img/capturas/1-inicio.png" width="160" alt="Pantalla de inicio con el botón de reproducir y el temporizador"> | <img src="img/capturas/2-sonidos.png" width="160" alt="Lista de sonidos suaves"> | <img src="img/capturas/3-mezclas.png" width="160" alt="Editor de mezclas con tres capas"> | <img src="img/capturas/4-despertador.png" width="160" alt="Ajustes del despertador por ciclos"> | <img src="img/capturas/5-calculadora.png" width="160" alt="Calculadora de ciclos de sueño"> |
+<p align="center">
+  <img src="img/promo-en/1-inicio.png" width="19%" alt="Rain to sleep: pick a sound, set a time and fall asleep">
+  <img src="img/promo-en/2-sonidos.png" width="19%" alt="More than 30 sounds">
+  <img src="img/promo-en/3-mezclas.png" width="19%" alt="Your own mixes">
+  <img src="img/promo-en/4-despertador.png" width="19%" alt="Wake up at the end of a cycle">
+  <img src="img/promo-en/5-calculadora.png" width="19%" alt="Work out your cycles">
+</p>
 
-## Qué hace
+## Features
 
-- **Más de 30 sonidos para dormir.** Lluvia suave, tormentas, lluvia en el techo, en la ventana o en una carpa.
-  También grabaciones reales y ruidos rosa, marrón y blanco, ventilador, mar, viento, fogata y grillos.
-- **Temporizador** de 15 min a 12 h, o sin límite. Al final, el sonido baja poco a poco (de 30 s a 15 min, a elegir).
-- **Mezclas:** combina varias capas (por ejemplo lluvia + fogata + grillos), cada una con su volumen, y guárdalas.
-- **Empieza sola por la noche** a la hora y los días que elijas.
-- **Despertador de verdad:** suena con un tono de alarma, no con lluvia. Sube de volumen poco a poco, vibra, se puede
-  posponer y suena aunque el móvil esté en silencio. Aparece sobre la pantalla de bloqueo.
-- **Despertar al final de un ciclo:** eliges la hora máxima. Un rato antes, la app mira cuándo dejaste el móvil y
-  adelanta la alarma al final del último ciclo de sueño, para no despertarte en mitad de uno.
-- **Anoche:** cuánto dormiste, a qué hora dejaste el móvil, cuántas veces lo miraste de noche, si te dormiste con la
-  lluvia sonando y si despertaste al final de un ciclo.
-- **Estadísticas de sueño** de 7 o 30 noches: promedio, horario medio, regularidad, deuda de sueño, noches con y sin lluvia.
-- **Calculadora de ciclos:** a qué hora acostarte o despertarte según tu edad, lo que tardas en dormirte y la duración del ciclo.
-- **Pantalla negra** para dormir, con un reloj muy tenue que cambia de sitio. Ideal para pantallas OLED.
-- **Atajos:** widget, botón en Ajustes rápidos, "Ok Google" y comandos de voz en español.
-- **Auriculares:** si se desconectan, el sonido se detiene para que no salga de golpe por el altavoz.
+- **More than 30 sleep sounds.** Soft rain, storms, rain on the roof, on the window or on a tent.
+  Also real recordings and pink, brown and white noise, fan, sea, wind, campfire and crickets.
+- **Timer** from 15 min to 12 h, or no limit. At the end the sound fades out gently (30 s to 15 min, your choice).
+- **Mixes:** combine several layers (for example rain + campfire + crickets), each with its own volume, and save them.
+- **Starts by itself at night** at the time and on the days you choose.
+- **A real alarm:** it rings with an alarm tone, not rain. It gets louder gradually, vibrates, can be snoozed and
+  rings even on silent. It shows over the lock screen.
+- **Wake up at the end of a cycle:** you choose the latest time. A little before, the app checks when you put your phone
+  down and moves the alarm to the end of your last sleep cycle, so you don't wake up in the middle of one.
+- **Last night:** how long you slept, when you put the phone down, how many times you checked it at night, whether you
+  fell asleep with the rain playing and whether you woke up at the end of a cycle.
+- **Sleep statistics** over 7 or 30 nights: average, usual times, regularity, sleep debt, nights with and without rain.
+- **Cycle calculator:** when to go to bed or wake up based on your age, how long you take to fall asleep and your cycle length.
+- **Black screen** for sleeping, with a very dim clock that moves around. Ideal for OLED screens.
+- **Shortcuts:** widget, Quick Settings button, "Ok Google" and voice commands in 6 languages.
+- **Headphones:** if they disconnect, the sound stops so it doesn't suddenly blast through the speaker.
 
-## Instalar
+## Waking up by cycles
 
-**Requisitos:** Android 8.0 o superior, unos 15 MB libres.
+<p align="center"><img src="img/ciclos-en.svg" width="100%" alt="You fell asleep at 00:40; with 90-minute cycles and a 07:00 limit, the alarm rings at 06:40, at the end of the fourth cycle."></p>
 
-1. Desde el teléfono, abre la **[descarga directa](https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk)**.
-2. Abre el archivo `NightfallRain.apk` desde la notificación de descarga o desde **Mis archivos › Descargas**.
-3. Si Android lo pide, toca **Ajustes** y activa **"Permitir de esta fuente"** (instalar apps desconocidas) para el
-   navegador o para Mis archivos. Vuelve atrás.
-4. Toca **Instalar** y luego **Abrir**.
-5. Acepta las **notificaciones**: hacen falta para que el sonido siga con la pantalla apagada.
+Sleep comes in cycles of about 90 minutes. Waking up at the end of one feels much easier than in the middle of deep
+sleep. You choose the **latest** time and the app moves the alarm to the end of your last cycle before then.
 
-Para **actualizar**, descarga la versión nueva e instálala encima: se conservan los ajustes y las estadísticas.
+## Languages
 
-> **Versión de prueba.** Este APK está firmado con un certificado de desarrollo. Cuando la app salga en Google Play,
-> para pasar a esa versión habrá que desinstalar esta antes, y se perderán los ajustes, las mezclas y las estadísticas.
+The app is available in **English, Spanish, German, Italian, French and Portuguese**. It follows the phone's language
+(English if it's none of these) and you can change it in **Settings › Language**. On Android 13 or later also from
+*System settings › App languages*. Voice commands are understood in all 6 languages.
 
-## Cómo se usa
+## Install
 
-### Inicio: dormir con lluvia
-1. Toca **Cambiar ›** para elegir el sonido, o elige uno en la pestaña **Sonidos**.
-2. Elige el **temporizador**: 15, 30, 45, 60 o 90 min, ∞ (sin límite) u **Otro…** para cualquier duración.
-3. Toca **▶**. El sonido sigue con la pantalla apagada. En la notificación tienes **+15 min** y **Detener**.
-4. El botón de la **luna** (arriba a la derecha) pone la **pantalla negra**. Para salir, toca dos veces la pantalla.
+**Requirements:** Android 8.0 or later, about 15 MB free.
 
-**Por voz:** toca el micrófono y di, por ejemplo, *"tormenta 45 minutos"*, *"mar una hora"*,
-*"llovizna lejana media hora"*, *"sube el volumen"* o *"para"*.
+1. On your phone, open the **[direct download](https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk)**.
+2. Open `NightfallRain.apk` from the download notification or from **My Files › Downloads**.
+3. If Android asks, tap **Settings** and turn on **"Allow from this source"** (install unknown apps) for your browser
+   or file manager. Go back.
+4. Tap **Install**, then **Open**.
+5. Allow **notifications**: they're needed so the sound keeps playing with the screen off.
 
-### Mezclas
-1. **Mezclas › Nueva mezcla**, ponle nombre y toca **Añadir capa** para cada sonido.
-2. Ajusta el volumen de cada capa con su barra. **Probar** la hace sonar. Mientras suena, mover una barra cambia esa capa al momento.
-3. **Guardar.** La mezcla aparece en la lista con su botón **▶** y se puede elegir en el widget o en el inicio nocturno.
+To **update**, download the new version and install it over the old one: your settings and statistics are kept.
 
-### Sueño › Despertador
-1. **Activar** y elige la **hora** y los **días**.
-2. **Despertar al final de un ciclo** (recomendado): la hora pasa a ser *"como muy tarde"*. En **Puede sonar como
-   mucho antes** eliges cuánto se puede adelantar: de 20 a 90 min, 45 por defecto.
-   - Ejemplo: te dormiste a las 00:40 y pones 07:00. Con ciclos de 90 min, suena a las **06:40**, al terminar el 4.º ciclo.
-   - Necesita el permiso **Acceso al uso** (ver [Permisos](#permisos-y-por-qué)). Sin él, suena a la hora fija.
-3. Elige el **tono** (cualquier tono de alarma del teléfono), si **vibra**, cuánto **pospone** (5, 10 o 15 min),
-   en cuánto **sube de volumen** y el **volumen máximo**.
-4. **Probar alarma** la hace sonar al momento para escucharla.
+> **Test build.** This APK is signed with a development certificate. When the app comes out on Google Play, you'll
+> need to uninstall this one first to switch, and your settings, mixes and statistics will be lost.
 
-Al sonar aparece una pantalla con **Apagar** y **Posponer**, también con el móvil bloqueado.
-Si no aparece, toca el botón **"Permitir que la alarma se vea con la pantalla bloqueada"**.
+## How to use it
 
-### Sueño › Calcular hora de despertar
-- **Ahora:** si te acuestas en este momento, a qué hora despertarte.
-- **Me acuesto a…:** lo mismo para otra hora.
-- **Despertar a…:** a qué hora acostarte para despertarte a una hora concreta.
+### Home: sleep with rain
+1. Tap **Change ›** to pick a sound, or choose one in the **Sounds** tab.
+2. Choose the **timer**: 15, 30, 45, 60 or 90 min, ∞ (no limit) or **Other…** for any length.
+3. Tap **▶**. The sound keeps playing with the screen off. The notification has **+15 min** and **Stop**.
+4. The **moon** button (top right) turns on the **black screen**. To exit, double-tap the screen.
 
-Muestra tres opciones: un ciclo menos, la recomendada y un ciclo más. Tócala para poner el despertador o el inicio
-nocturno a esa hora. Las horas recomendadas dependen solo de la edad (NSF/AASM).
+**By voice:** tap the microphone and say, for example, *"storm 45 minutes"*, *"sea one hour"*,
+*"distant drizzle half an hour"*, *"volume up"* or *"stop"*.
 
-### Sueño › Empezar sola por la noche
-Activa una hora y unos días: la lluvia empieza sola, con el sonido y el temporizador que elijas.
+### Mixes
+1. **Mixes › New mix**, give it a name and tap **Add layer** for each sound.
+2. Set each layer's volume with its bar. **Try** plays it. While it plays, moving a bar changes that layer right away.
+3. **Save.** The mix shows up in the list with its **▶** button and can be chosen for the widget or the nightly start.
 
-### Sueño › Anoche y Estadísticas
-Con el permiso **Acceso al uso**, cada mañana la app calcula tu noche:
-- **Dejar el móvil** cuenta como acostarte. Te dormiste unos minutos después: los que pusiste en *"Tardo en dormirme"*.
-- **Volver a usarlo** de forma continuada cuenta como despertar. Mirar la hora un momento no corta la noche.
-- Si pusiste lluvia, te dice si te dormiste con ella sonando o si seguiste con el móvil después de que terminara.
-  En ese caso te sugiere un temporizador más largo.
+### Sleep › Alarm
+1. **Turn on** and choose the **time** and **days**.
+2. **Wake up at the end of a cycle** (recommended): the time becomes *"at the latest"*. In **Can ring up to this much
+   earlier** you choose how far ahead it can move: 20 to 90 min, 45 by default.
+   - Example: you fell asleep at 00:40 and set 07:00. With 90-min cycles it rings at **06:40**, at the end of cycle 4.
+   - Needs the **Usage access** permission (see [Permissions](#permissions-and-why)). Without it, it rings at the fixed time.
+3. Choose the **tone** (any alarm tone on the phone), whether it **vibrates**, how long to **snooze** (5, 10 or 15 min),
+   how fast the **volume rises** and the **maximum volume**.
+4. **Test alarm** rings it right away so you can hear it.
 
-Es una **estimación**: si te quedas despierto sin tocar el móvil, no se nota. No es un dispositivo médico.
+When it rings, a screen with **Turn off** and **Snooze** appears, even with the phone locked.
+If it doesn't, tap the **"Allow the alarm to show on the lock screen"** button.
 
-### Widget, Ajustes rápidos y "Ok Google"
-- **Widget:** mantén pulsado el escritorio › Widgets › Nightfall Rain. Un toque empieza la lluvia con los minutos y el
-  sonido elegidos en **Ajustes › Widget**.
-- **Ajustes rápidos:** desliza dos veces hacia abajo desde arriba, toca el lápiz y arrastra el botón **Lluvia**.
-- **"Ok Google, abre Nightfall Rain":** la app hace lo elegido en **Ajustes › Al abrir la app**: empezar a sonar,
-  escuchar un comando o nada.
+### Sleep › Calculate wake-up time
+- **Now:** if you go to bed right now, when to wake up.
+- **I go to bed at…:** the same for another time.
+- **Wake up at…:** when to go to bed to wake up at a given time.
 
-## Permisos y por qué
+It shows three options: one cycle less, the recommended one and one cycle more. Tap one to set the alarm or the
+nightly start for that time. Recommended hours depend only on age (NSF/AASM).
 
-| Permiso | Para qué |
+### Sleep › Start by itself at night
+Turn on a time and some days: the rain starts by itself, with the sound and timer you choose.
+
+### Sleep › Last night and statistics
+With the **Usage access** permission, every morning the app works out your night:
+- **Putting the phone down** counts as going to bed. You fell asleep a few minutes later: the ones you set in *"Time to fall asleep"*.
+- **Using it again** for a while counts as waking up. Glancing at the time doesn't end the night.
+- If you played rain, it tells you whether you fell asleep with it playing or kept using the phone after it ended.
+  In that case it suggests a longer timer.
+
+It's an **estimate**: if you lie awake without touching the phone, it can't tell. It's not a medical device.
+
+### Widget, Quick Settings and "Ok Google"
+- **Widget:** long-press the home screen › Widgets › Nightfall Rain. One tap starts the rain with the minutes and
+  sound chosen in **Settings › Widget**.
+- **Quick Settings:** swipe down twice from the top, tap the pencil and drag the **Rain** button.
+- **"Ok Google, open Nightfall Rain":** the app does what you chose in **Settings › When opening the app**: start
+  playing, listen for a command or nothing.
+
+## Permissions and why
+
+| Permission | What for |
 |---|---|
-| Notificaciones | Mostrar los controles y que el sonido siga con la pantalla apagada. |
-| Servicio en primer plano (reproducción) | Que Android no corte el sonido ni la alarma con la pantalla apagada. |
-| Alarmas exactas | Que el despertador y el inicio nocturno suenen a la hora justa. |
-| Pantalla completa | Mostrar la alarma sobre la pantalla de bloqueo. |
-| Vibración | Vibrar con la alarma. |
-| Iniciar al encender | Volver a programar las alarmas después de reiniciar el teléfono. |
-| **Acceso al uso** (opcional) | Saber **cuándo se enciende y se apaga la pantalla**, para estimar el sueño y ajustar la alarma a los ciclos. No lee qué apps usas ni su contenido. Se activa en *Ajustes › Aplicaciones › Acceso especial › Acceso al uso › Nightfall Rain*, o desde el botón de la app. |
-| Micrófono | No lo usa la app directamente: el reconocimiento de voz del teléfono se abre solo al tocar el micrófono. |
+| Notifications | Show the controls and keep the sound playing with the screen off. |
+| Foreground service (playback) | So Android doesn't cut the sound or the alarm with the screen off. |
+| Exact alarms | So the alarm and the nightly start ring right on time. |
+| Full screen | Show the alarm over the lock screen. |
+| Vibration | Vibrate with the alarm. |
+| Run at startup | Reschedule the alarms after the phone restarts. |
+| **Usage access** (optional) | Know **when the screen turns on and off**, to estimate your sleep and fit the alarm to your cycles. It doesn't read which apps you use or their content. Turn it on in *Settings › Apps › Special access › Usage access › Nightfall Rain*, or from the button in the app. |
+| Microphone | Not used by the app directly: the phone's speech recognition opens only when you tap the microphone. |
 
-La app **no tiene permiso de internet**: no puede enviar nada.
+The app **has no internet permission**: it can't send anything.
 
-## Privacidad
-Todo (ajustes, mezclas, estadísticas de lluvia y de sueño) se guarda **solo en el teléfono**. Sin cuentas, sin
-anuncios y sin analíticas. Se borra todo desde *Sueño › Estadísticas de la lluvia › Borrar estadísticas* o al
-desinstalar. Política completa: **[privacidad](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)**.
+## Privacy
+Everything (settings, mixes, rain and sleep statistics) is stored **only on the phone**. No accounts, no ads and no
+analytics. Delete it all from *Sleep › Rain statistics › Delete statistics* or by uninstalling.
+Full policy: **[privacy](https://gabriellimardo.github.io/nightfall-rain/privacy.html)** ([español](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)).
 
-## Preguntas frecuentes
+## FAQ
 
-**El sonido se corta al apagar la pantalla.**
-Acepta las notificaciones. En Samsung, ve a *Ajustes › Batería › Límites de uso en segundo plano* y comprueba que
-Nightfall Rain no esté en "Aplicaciones en suspensión".
+<details open>
+<summary>Show answers</summary>
 
-**La alarma no se ve con el móvil bloqueado.**
-En *Sueño › Despertador*, toca *"Permitir que la alarma se vea con la pantalla bloqueada"* y activa el permiso.
+**The sound stops when the screen turns off.**
+Allow notifications. On Samsung, go to *Settings › Battery › Background usage limits* and make sure Nightfall Rain
+isn't in "Sleeping apps".
 
-**La alarma no se adelantó al ciclo.**
-Hace falta el **Acceso al uso**, y que hayas dejado el móvil al menos una hora antes de la revisión. La revisión es
-unos minutos antes de *"como muy tarde"*, según lo que elegiste en *Puede sonar como mucho antes*. Si estabas usando
-el móvil, suena a la hora fija.
+**The alarm doesn't show with the phone locked.**
+In *Sleep › Alarm*, tap *"Allow the alarm to show on the lock screen"* and turn the permission on.
 
-**"Anoche" dice "Sin datos todavía".**
-Se calcula por la mañana, cuando vuelves a usar el móvil. La primera noche cuenta después de activar el Acceso al uso.
+**The alarm didn't move to the end of a cycle.**
+It needs **Usage access**, and you must have put the phone down at least an hour before the check. The check runs a
+few minutes before the *"at the latest"* time, depending on what you chose in *Can ring up to this much earlier*.
+If you were using the phone, it rings at the fixed time.
 
-**¿Gasta mucha batería?**
-Solo mientras suena (como cualquier reproductor de música). El análisis del sueño no deja nada funcionando de noche:
-lee el historial de la pantalla por la mañana.
+**"Last night" says "No data yet".**
+It's worked out in the morning, when you use the phone again. The first night counts after you turn on Usage access.
 
-**Sugerencias o errores:** abre un [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
+**Does it drain the battery?**
+Only while it plays (like any music player). The sleep analysis leaves nothing running at night: it reads the screen
+history in the morning.
 
-## Créditos de los sonidos
-Las grabaciones reales vienen de [Wikimedia Commons](https://commons.wikimedia.org). Se recortaron, se igualó su
-volumen y se recomprimieron.
+**Suggestions or bugs:** open an [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
 
-| Sonido | Grabación | Autor | Licencia |
+</details>
+
+## Sound credits
+The real recordings come from [Wikimedia Commons](https://commons.wikimedia.org). They were trimmed, their volume was
+evened out and they were recompressed.
+
+| Sound | Recording | Author | License |
 |---|---|---|---|
-| Gotera | "Regen met druipwater" | Beeld en Geluid | CC BY-SA 3.0 |
-| Carpa de verdad | "Regen in de tent" | luc de bruijn | CC BY 3.0 |
-| Techo de tejas | "Regen op een pannendak" | Beeld en Geluid | CC BY-SA 3.0 |
-| Lluvia en la calle | "Het kletteren van regen op straat" | Beeld en Geluid | CC BY-SA 3.0 |
-| Lámina de verdad | "Lluvia en techo de lamina" | Doggo19292 | CC BY-SA 4.0 |
-| Tormenta en la ciudad | "Distant storm in the city (5)" | Matucha | CC BY 3.0 |
-| Lluvia ligera | "Light Rain Distant Thunder July 5th 2016" | kvgarlic | CC0 |
-| Lluvia tranquila, Tormenta real, En el porche, Porche con truenos, Lluvia y pájaros | — | ezwa | Dominio público |
-| Contra la ventana | "Rain against the window" | cori | Dominio público |
+| Leak | "Regen met druipwater" | Beeld en Geluid | CC BY-SA 3.0 |
+| Real tent | "Regen in de tent" | luc de bruijn | CC BY 3.0 |
+| Tiled roof | "Regen op een pannendak" | Beeld en Geluid | CC BY-SA 3.0 |
+| Rain in the street | "Het kletteren van regen op straat" | Beeld en Geluid | CC BY-SA 3.0 |
+| Real metal roof | "Lluvia en techo de lamina" | Doggo19292 | CC BY-SA 4.0 |
+| Storm in the city | "Distant storm in the city (5)" | Matucha | CC BY 3.0 |
+| Light rain | "Light Rain Distant Thunder July 5th 2016" | kvgarlic | CC0 |
+| Calm rain, Real storm, On the porch, Porch with thunder, Rain and birds | — | ezwa | Public domain |
+| Against the window | "Rain against the window" | cori | Public domain |
 
-El resto de los sonidos se generan en el teléfono (síntesis en tiempo real).
+The other sounds are generated on the phone (real-time synthesis).
 
-## Versiones
+## Versions
 
-**2.3** (diciembre de 2026)
-- Nuevo nombre: **Nightfall Rain** (antes "Lluvia Nocturna"). Se actualiza encima de la 2.2 sin perder nada.
+**2.4** (December 2026)
+- The app is in 6 languages: English, Spanish, German, Italian, French and Portuguese, with a picker in Settings › Language.
+- Voice commands in all 6 languages.
 
-**2.2** (diciembre de 2026)
-- Despertador con tono de alarma, posponer, vibración y pantalla sobre el bloqueo.
-- Despertar al final de un ciclo de sueño.
-- Anoche y estadísticas de sueño, estimadas por el uso de la pantalla.
-- Preparada para Android 16.
+**2.3** (December 2026)
+- New name: **Nightfall Rain** (formerly "Lluvia Nocturna"). Installs over 2.2 without losing anything.
 
-**2.0** (noviembre de 2026)
-- Mezclas, grabaciones reales, widget, Ajustes rápidos, "Ok Google", pantalla negra y calculadora de ciclos.
+**2.2** (December 2026)
+- Alarm with an alarm tone, snooze, vibration and a screen over the lock screen.
+- Wake up at the end of a sleep cycle.
+- Last night and sleep statistics, estimated from screen use.
+- Ready for Android 16.
+
+**2.0** (November 2026)
+- Mixes, real recordings, widget, Quick Settings, "Ok Google", black screen and cycle calculator.
 
 ---
 
-<sub>Este repositorio contiene la página, la [ficha de Google Play](ficha-play.md) y las versiones descargables de la app.</sub>
+<sub>This repository holds the website, the [Google Play listing](ficha-play.md) and the downloadable versions of the app. The app's source code is kept in a separate repository.</sub>
