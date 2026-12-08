@@ -24,6 +24,10 @@
   .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
   .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
   .note { color: var(--muted); font-size: 14px; }
+  .dl { display: inline-block; margin-top: 14px; padding: 14px 26px; border-radius: 999px; background: var(--accent);
+        color: var(--bg); font-weight: 700; font-size: 17px; text-decoration: none; }
+  .dl small { display: block; font-weight: 400; font-size: 13px; opacity: .8; }
+  ol.steps li { margin-bottom: 6px; }
   .pill { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; margin: 4px 6px 0 0; color: var(--fg); background: var(--bg2); text-decoration: none; }
   a { color: var(--accent); }
   footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; color: var(--muted); font-size: 14px; }
@@ -42,6 +46,8 @@
         <span class="pill">Sin cuentas</span>
         <span class="pill">Sin internet</span>
       </p>
+      <a class="dl" href="https://github.com/GabrielLimardo/lluvia-nocturna/releases/latest/download/LluviaNocturna.apk">
+        Descargar para Android<small>APK · versión 2.2 · 6,8 MB</small></a>
     </div>
   </div>
 
@@ -69,6 +75,17 @@
   <h2>Capturas</h2>
   <div class="shots" id="shots"></div>
   <p class="note" id="shots-note">Las capturas de la app se publicarán aquí junto con la ficha de Google Play.</p>
+
+  <h2>Instalar</h2>
+  <ol class="steps">
+    <li>Desde el teléfono, toca <a href="https://github.com/GabrielLimardo/lluvia-nocturna/releases/latest/download/LluviaNocturna.apk">Descargar para Android</a>.</li>
+    <li>Abre <code>LluviaNocturna.apk</code> desde la notificación de descarga o desde Mis archivos › Descargas.</li>
+    <li>Si Android lo pide, permite <b>instalar apps desconocidas</b> para el navegador o para Mis archivos.</li>
+    <li>Toca <b>Instalar</b> y acepta las notificaciones al abrirla.</li>
+  </ol>
+  <p class="note">Versión de prueba firmada con un certificado de desarrollo. Cuando salga en Google Play, habrá que
+  desinstalar esta para pasar a esa. <a href="https://github.com/GabrielLimardo/lluvia-nocturna#readme">Guía completa de uso</a> ·
+  <a href="https://github.com/GabrielLimardo/lluvia-nocturna/releases">Todas las versiones</a></p>
 
   <h2>Privacidad</h2>
   <p>Todo se queda en tu teléfono: la app no usa internet y no envía datos a nadie. Las estadísticas de sueño se
