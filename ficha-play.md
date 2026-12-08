@@ -1,9 +1,9 @@
-# Lluvia Nocturna · Ficha de Google Play
+# Nightfall Rain · Ficha de Google Play
 
 Textos e imágenes para la ficha de la tienda.
 
 ## Textos de la ficha
-**Nombre:** Lluvia Nocturna
+**Nombre:** Nightfall Rain
 
 **Descripción corta (máx. 80 caracteres):**
 Lluvia para dormir, temporizador y un despertador que respeta tus ciclos.
@@ -37,5 +37,5 @@ Las estadísticas de sueño son una estimación según el uso de la pantalla, no
 - Capturas del teléfono (720 px de ancho, sin barra de estado, válidas para Play): `img/capturas/1-inicio.png` … `5-calculadora.png`.
 
 ## Enlaces
-- Página de la app: https://gabriellimardo.github.io/lluvia-nocturna/
-- Política de privacidad: https://gabriellimardo.github.io/lluvia-nocturna/privacidad.html
+- Página de la app: https://gabriellimardo.github.io/nightfall-rain/
+- Política de privacidad: https://gabriellimardo.github.io/nightfall-rain/privacidad.html

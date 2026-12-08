@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="img/grafico-destacado.png" alt="Lluvia Nocturna: lluvia para dormir y un despertador que respeta tus ciclos de sueño" width="720">
+  <img src="img/grafico-destacado.png" alt="Nightfall Rain: lluvia para dormir y un despertador que respeta tus ciclos de sueño" width="720">
 </p>
 
 <p align="center">
-  <a href="https://github.com/GabrielLimardo/lluvia-nocturna/releases/latest/download/LluviaNocturna.apk">
+  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk">
     <img src="https://img.shields.io/badge/Descargar%20APK-Android%208%2B-8FC3E6?style=for-the-badge&logo=android&logoColor=white&labelColor=0B1118" alt="Descargar APK para Android 8 o superior">
   </a>
 </p>
@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GabrielLimardo/lluvia-nocturna/releases/latest/download/LluviaNocturna.apk">Descarga directa</a> ·
-  <a href="https://github.com/GabrielLimardo/lluvia-nocturna/releases">Todas las versiones</a> ·
-  <a href="https://gabriellimardo.github.io/lluvia-nocturna/">Página web</a> ·
-  <a href="https://gabriellimardo.github.io/lluvia-nocturna/privacidad.html">Privacidad</a>
+  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk">Descarga directa</a> ·
+  <a href="https://github.com/GabrielLimardo/nightfall-rain/releases">Todas las versiones</a> ·
+  <a href="https://gabriellimardo.github.io/nightfall-rain/">Página web</a> ·
+  <a href="https://gabriellimardo.github.io/nightfall-rain/privacidad.html">Privacidad</a>
 </p>
 
 ---
@@ -62,8 +62,8 @@
 
 **Requisitos:** Android 8.0 o superior, unos 15 MB libres.
 
-1. Desde el teléfono, abre la **[descarga directa](https://github.com/GabrielLimardo/lluvia-nocturna/releases/latest/download/LluviaNocturna.apk)**.
-2. Abre el archivo `LluviaNocturna.apk` desde la notificación de descarga o desde **Mis archivos › Descargas**.
+1. Desde el teléfono, abre la **[descarga directa](https://github.com/GabrielLimardo/nightfall-rain/releases/latest/download/NightfallRain.apk)**.
+2. Abre el archivo `NightfallRain.apk` desde la notificación de descarga o desde **Mis archivos › Descargas**.
 3. Si Android lo pide, toca **Ajustes** y activa **"Permitir de esta fuente"** (instalar apps desconocidas) para el
    navegador o para Mis archivos. Vuelve atrás.
 4. Toca **Instalar** y luego **Abrir**.
@@ -124,10 +124,10 @@ Con el permiso **Acceso al uso**, cada mañana la app calcula tu noche:
 Es una **estimación**: si te quedas despierto sin tocar el móvil, no se nota. No es un dispositivo médico.
 
 ### Widget, Ajustes rápidos y "Ok Google"
-- **Widget:** mantén pulsado el escritorio › Widgets › Lluvia Nocturna. Un toque empieza la lluvia con los minutos y el
+- **Widget:** mantén pulsado el escritorio › Widgets › Nightfall Rain. Un toque empieza la lluvia con los minutos y el
   sonido elegidos en **Ajustes › Widget**.
 - **Ajustes rápidos:** desliza dos veces hacia abajo desde arriba, toca el lápiz y arrastra el botón **Lluvia**.
-- **"Ok Google, abre Lluvia Nocturna":** la app hace lo elegido en **Ajustes › Al abrir la app**: empezar a sonar,
+- **"Ok Google, abre Nightfall Rain":** la app hace lo elegido en **Ajustes › Al abrir la app**: empezar a sonar,
   escuchar un comando o nada.
 
 ## Permisos y por qué
@@ -140,7 +140,7 @@ Es una **estimación**: si te quedas despierto sin tocar el móvil, no se nota. 
 | Pantalla completa | Mostrar la alarma sobre la pantalla de bloqueo. |
 | Vibración | Vibrar con la alarma. |
 | Iniciar al encender | Volver a programar las alarmas después de reiniciar el teléfono. |
-| **Acceso al uso** (opcional) | Saber **cuándo se enciende y se apaga la pantalla**, para estimar el sueño y ajustar la alarma a los ciclos. No lee qué apps usas ni su contenido. Se activa en *Ajustes › Aplicaciones › Acceso especial › Acceso al uso › Lluvia Nocturna*, o desde el botón de la app. |
+| **Acceso al uso** (opcional) | Saber **cuándo se enciende y se apaga la pantalla**, para estimar el sueño y ajustar la alarma a los ciclos. No lee qué apps usas ni su contenido. Se activa en *Ajustes › Aplicaciones › Acceso especial › Acceso al uso › Nightfall Rain*, o desde el botón de la app. |
 | Micrófono | No lo usa la app directamente: el reconocimiento de voz del teléfono se abre solo al tocar el micrófono. |
 
 La app **no tiene permiso de internet**: no puede enviar nada.
@@ -148,13 +148,13 @@ La app **no tiene permiso de internet**: no puede enviar nada.
 ## Privacidad
 Todo (ajustes, mezclas, estadísticas de lluvia y de sueño) se guarda **solo en el teléfono**. Sin cuentas, sin
 anuncios y sin analíticas. Se borra todo desde *Sueño › Estadísticas de la lluvia › Borrar estadísticas* o al
-desinstalar. Política completa: **[privacidad](https://gabriellimardo.github.io/lluvia-nocturna/privacidad.html)**.
+desinstalar. Política completa: **[privacidad](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)**.
 
 ## Preguntas frecuentes
 
 **El sonido se corta al apagar la pantalla.**
 Acepta las notificaciones. En Samsung, ve a *Ajustes › Batería › Límites de uso en segundo plano* y comprueba que
-Lluvia Nocturna no esté en "Aplicaciones en suspensión".
+Nightfall Rain no esté en "Aplicaciones en suspensión".
 
 **La alarma no se ve con el móvil bloqueado.**
 En *Sueño › Despertador*, toca *"Permitir que la alarma se vea con la pantalla bloqueada"* y activa el permiso.
@@ -171,7 +171,7 @@ Se calcula por la mañana, cuando vuelves a usar el móvil. La primera noche cue
 Solo mientras suena (como cualquier reproductor de música). El análisis del sueño no deja nada funcionando de noche:
 lee el historial de la pantalla por la mañana.
 
-**Sugerencias o errores:** abre un [issue](https://github.com/GabrielLimardo/lluvia-nocturna/issues).
+**Sugerencias o errores:** abre un [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
 
 ## Créditos de los sonidos
 Las grabaciones reales vienen de [Wikimedia Commons](https://commons.wikimedia.org). Se recortaron, se igualó su
@@ -192,6 +192,9 @@ volumen y se recomprimieron.
 El resto de los sonidos se generan en el teléfono (síntesis en tiempo real).
 
 ## Versiones
+
+**2.3** (diciembre de 2026)
+- Nuevo nombre: **Nightfall Rain** (antes "Lluvia Nocturna"). Se actualiza encima de la 2.2 sin perder nada.
 
 **2.2** (diciembre de 2026)
 - Despertador con tono de alarma, posponer, vibración y pantalla sobre el bloqueo.
