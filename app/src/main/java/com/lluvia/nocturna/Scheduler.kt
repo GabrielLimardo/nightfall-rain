@@ -133,7 +133,7 @@ class CycleCheckReceiver : BroadcastReceiver() {
     }
 }
 
-/** Al reiniciar el teléfono o actualizar la app, las alarmas se pierden: se vuelven a programar. */
+/** Al reiniciar, actualizar la app o cambiar la hora o la zona horaria, las alarmas se pierden o se desfasan: se vuelven a programar. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, i: Intent) {
         Rain.load(ctx)

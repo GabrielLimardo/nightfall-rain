@@ -63,6 +63,9 @@ class RainService : Service() {
     private var savedPhoneVolume = -1
     private var appliedPhoneVolume = -1
     private var fading = false
+    /** Otra app (por ejemplo una llamada) tiene el audio por un rato: la lluvia queda en silencio. */
+    private var interrupted = false
+    private fun baseVolume() = if (interrupted) 0f else Rain.volume
     private var wakeLock: PowerManager.WakeLock? = null
     private var focusRequest: AudioFocusRequest? = null
     private var lastNotifText = ""
@@ -138,7 +141,7 @@ class RainService : Service() {
                     acquire((Rain.MAX_MINUTES + 10) * 60_000L)
                 }
         }
-        engine.setVolume(Rain.volume)
+        engine.setVolume(baseVolume())
         fading = false
         // Se usa el estado propio del motor: la pantalla marca Rain.playing antes de que llegue esta orden.
         if (!engineOn) {
@@ -165,7 +168,7 @@ class RainService : Service() {
     private fun applyState() {
         if (!engineOn) return
         if (currentSound != Rain.sound) { engine.setSound(Rain.sound); currentSound = Rain.sound }
-        engine.setVolume(Rain.volume)
+        engine.setVolume(baseVolume())
         if (Rain.timerMinutes > 0 && Rain.endAt == 0L) Rain.endAt = System.currentTimeMillis() + Rain.timerMinutes * 60_000L
         if (Rain.timerMinutes == 0) Rain.endAt = 0L
         if (fading) { engine.resetFade(); fading = false }
@@ -257,9 +260,10 @@ class RainService : Service() {
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
         when (change) {
             AudioManager.AUDIOFOCUS_LOSS -> { stopReason = Stats.MANUAL; stopAll() }
-            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK ->
-                engine.setVolume(Rain.volume * 0.2f)
-            AudioManager.AUDIOFOCUS_GAIN -> engine.setVolume(Rain.volume)
+            // Llamada, alarma de otra app, etc.: se silencia mientras dure (el temporizador sigue corriendo).
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> { interrupted = true; engine.setVolume(0f) }
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> engine.setVolume(Rain.volume * 0.2f)
+            AudioManager.AUDIOFOCUS_GAIN -> { interrupted = false; engine.setVolume(Rain.volume) }
         }
     }
 
@@ -277,6 +281,7 @@ class RainService : Service() {
     }
 
     private fun abandonFocus() {
+        interrupted = false
         focusRequest?.let { (getSystemService(AUDIO_SERVICE) as AudioManager).abandonAudioFocusRequest(it) }
         focusRequest = null
     }
