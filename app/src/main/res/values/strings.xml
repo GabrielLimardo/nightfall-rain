@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Nightfall Rain</string>
+
+    <!-- Servicio, notificaciones, widget, Ajustes rápidos y accesos directos -->
+    <string name="channel_name">Rain playback</string>
+    <string name="notif_no_timer">No timer</string>
+    <string name="notif_timer">Turns off in %s</string>
+    <string name="add15">+15 min</string>
+    <string name="w_30" translatable="false">30 min</string>
+    <string name="stop">Stop</string>
+    <string name="play">Play</string>
+    <string name="tile_label">Rain</string>
+    <string name="w_idle">Tap to sleep %s</string>
+    <string name="w_left">Playing · %s left</string>
+    <string name="w_playing">Playing</string>
+    <string name="w_idle_short">%s to sleep</string>
+    <string name="w_left_short">%s left</string>
+    <string name="w_description">Start your rain with the widget timer (change it in Settings)</string>
+    <string name="sc_voice">Voice command</string>
+    <string name="sc_voice_long">Say which rain to play</string>
+    <string name="s_suave">Soft rain</string>
+    <string name="s_fuerte">Heavy rain</string>
+    <string name="s_tormenta">Storm</string>
+    <string name="s_techo">Rain on the roof</string>
+    <string name="s_ventana">Rain on the window</string>
+    <string name="s_bosque">Rain in the forest</string>
+    <!-- Sinónimos de los accesos directos para Google Assistant -->
+    <string-array name="syn_suave"><item>soft rain</item><item>drizzle</item><item>light rain</item><item>calm rain</item></string-array>
+    <string-array name="syn_fuerte"><item>heavy rain</item><item>downpour</item><item>pouring rain</item></string-array>
+    <string-array name="syn_tormenta"><item>storm</item><item>thunder</item><item>thunderstorm</item></string-array>
+    <string-array name="syn_techo"><item>rain on the roof</item><item>roof</item><item>tin roof</item></string-array>
+    <string-array name="syn_ventana"><item>rain on the window</item><item>window</item><item>raindrops</item></string-array>
+    <string-array name="syn_bosque"><item>rain in the forest</item><item>forest</item><item>jungle</item></string-array>
+
+    <!-- Sonidos -->
+    <string name="grp_soft">Soft</string>
+    <string name="grp_moderate">Moderate</string>
+    <string name="grp_heavy">Heavy</string>
+    <string name="grp_noise">Noise and nature</string>
+    <string name="h_rec">recording</string>
+    <string name="snd_lejana">Distant drizzle</string>
+    <string name="h_lejana">very calm</string>
+    <string name="snd_ligera">Light rain</string>
+    <string name="h_ligera">recording · distant thunder</string>
+    <string name="snd_goteo">Dripping</string>
+    <string name="h_goteo">loose drops</string>
+    <string name="snd_suave">Soft rain</string>
+    <string name="h_suave">drizzle</string>
+    <string name="snd_lluvia_real">Calm rain</string>
+    <string name="snd_ventana">On the window</string>
+    <string name="h_ventana">drops on the glass</string>
+    <string name="snd_ventana_real">Against the window</string>
+    <string name="snd_porche">On the porch</string>
+    <string name="snd_pajaros">Rain and birds</string>
+    <string name="snd_carpa">In the tent</string>
+    <string name="h_carpa">camping fabric</string>
+    <string name="snd_bosque">Forest</string>
+    <string name="h_bosque">rain and wind</string>
+    <string name="snd_techo">On the roof</string>
+    <string name="h_techo">metal sheet</string>
+    <string name="snd_fuerte">Heavy rain</string>
+    <string name="h_fuerte">downpour</string>
+    <string name="snd_tormenta">Storm</string>
+    <string name="h_tormenta">with thunder</string>
+    <string name="snd_tormenta_real">Real storm</string>
+    <string name="snd_porche_trueno">Porch with thunder</string>
+    <string name="snd_rosa">Pink noise</string>
+    <string name="h_rosa">soft and even</string>
+    <string name="snd_marron">Brown noise</string>
+    <string name="h_marron">deep and low</string>
+    <string name="snd_blanco">White noise</string>
+    <string name="h_blanco">bright</string>
+    <string name="snd_ventilador">Fan</string>
+    <string name="h_ventilador">humming blades</string>
+    <string name="snd_mar">Sea</string>
+    <string name="h_mar">slow waves</string>
+    <string name="snd_viento">Wind</string>
+    <string name="h_viento">gusts</string>
+    <string name="snd_fogata">Campfire</string>
+    <string name="h_fogata">crackling wood</string>
+    <string name="snd_grillos">Crickets</string>
+    <string name="h_grillos">summer night</string>
+    <string name="snd_truenos">Distant thunder</string>
+    <string name="h_truenos">thunder only</string>
+    <string name="snd_gotera_real">Leak</string>
+    <string name="h_gotera_real">recording · dripping water</string>
+    <string name="snd_carpa_real">Real tent</string>
+    <string name="snd_tejas">Tiled roof</string>
+    <string name="snd_calle">Rain in the street</string>
+    <string name="snd_lamina_real">Real metal roof</string>
+    <string name="snd_tormenta_ciudad">Storm in the city</string>
+    <string name="last_used">The last one I used</string>
+    <string name="mix_prefix">Mix: %s</string>
+
+    <!-- Días -->
+    <string name="day_letters">M,T,W,T,F,S,S</string>
+    <string name="days_all">Every day</string>
+    <string name="days_week">Monday to Friday</string>
+    <string name="days_weekend">Weekends</string>
+    <string name="days_none">No days</string>
+
+    <!-- Pestañas -->
+    <string name="tab_home">Home</string>
+    <string name="tab_sounds">Sounds</string>
+    <string name="tab_mixes">Mixes</string>
+    <string name="tab_sleep">Sleep</string>
+    <string name="tab_settings">Settings</string>
+    <string name="sub_sounds">Tap one to listen to it</string>
+    <string name="sub_mixes">Combine layers, each with its own volume</string>
+    <string name="sub_sleep">Schedule, alarm and statistics</string>
+    <string name="sub_settings">Everything you can set, by section</string>
+
+    <!-- Inicio -->
+    <string name="black_screen_desc">Black screen for sleeping</string>
+    <string name="change">Change ›</string>
+    <string name="timer_minutes">TIMER · MINUTES</string>
+    <string name="timer_value">TIMER · %s</string>
+    <string name="other_link">Other…</string>
+    <string name="volume">Volume</string>
+    <string name="speak">Speak</string>
+    <string name="voice_hint">Tap the microphone and say, for example, “storm 30 minutes”.</string>
+    <string name="minutes_hint">Minutes (1 to 720)</string>
+    <string name="other_time">Other time</string>
+    <string name="set">Set</string>
+    <string name="cancel">Cancel</string>
+    <string name="st_playing">PLAYING</string>
+    <string name="st_ready">READY TO PLAY</string>
+    <string name="mix_hint">Mix · %s</string>
+    <string name="no_timer_until">No timer: plays until you stop it</string>
+    <string name="playing_no_timer">Playing without a timer</string>
+    <string name="will_stop_after">Turns off by itself after %s</string>
+    <string name="started">Started: %s</string>
+    <string name="auto_started">Playing %1$s · %2$s. Tap the microphone to change it.</string>
+    <string name="no_limit">no limit</string>
+    <string name="voice_prompt">Example: storm 30 minutes</string>
+    <string name="no_recognizer">This phone has no speech recognition. Turn on the Google app.</string>
+    <string name="heard">“%1$s” → %2$s</string>
+    <string name="not_understood">I didn\'t understand “%s”. Try “storm 30 minutes”.</string>
+    <string name="stopped">Stopped</string>
+    <string name="volume_pct">Volume %d%%</string>
+    <string name="dbl_tap_exit">Double-tap to exit</string>
+
+    <!-- Sonidos (pestaña) -->
+    <plurals name="n_sounds">
+        <item quantity="one">%d sound</item>
+        <item quantity="other">%d sounds</item>
+    </plurals>
+    <string name="group_playing">%1$s · playing: %2$s</string>
+    <string name="group_chosen">%1$s · selected: %2$s</string>
+
+    <!-- Mezclas -->
+    <string name="mix_empty">You don\'t have any mixes yet. Create one or start with an example:</string>
+    <string name="mix_ex1_btn">Rain + campfire</string>
+    <string name="mix_ex1">Rain and campfire</string>
+    <string name="mix_ex2">Sea and storm</string>
+    <string name="listen_x">Play %s</string>
+    <string name="edit_x">Edit %s</string>
+    <string name="remove_x">Remove %s</string>
+    <string name="new_mix">+ New mix</string>
+    <string name="my_mix_n">My mix %d</string>
+    <string name="my_mix">My mix</string>
+    <string name="name">Name</string>
+    <string name="layers">Layers</string>
+    <string name="add_layer_btn">+ Add layer</string>
+    <string name="add_layer">Add layer</string>
+    <string name="try_it">Try</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="delete_mix_q">Delete the mix “%s”?</string>
+    <string name="mix_live_hint">While it plays, moving a bar changes that layer right away.</string>
+    <string name="back">Back</string>
+    <string name="mix_saved">Mix saved</string>
+
+    <!-- Sueño -->
+    <string name="last_night">Last night</string>
+    <string name="alarm">Alarm</string>
+    <string name="off">Off</string>
+    <string name="alarm_sum">%1$s · %2$s</string>
+    <string name="alarm_sum_cycles">%1$s · %2$s · by cycles</string>
+    <string name="calc_title">Calculate wake-up time</string>
+    <string name="calc_sum">%1$d-min cycles · goal %2$s</string>
+    <string name="night_title">Start by itself at night</string>
+    <string name="night_on">On · %1$s · %2$s</string>
+    <string name="enable">Turn on</string>
+    <string name="night_enable_sub">The rain starts by itself at this time</string>
+    <string name="time">Time</string>
+    <string name="sound">Sound</string>
+    <string name="night_sound">Night sound</string>
+    <string name="turns_off_after">Turns off after</string>
+    <string name="sleep_stats">Sleep statistics</string>
+    <string name="stats_off">Off</string>
+    <string name="no_nights">No nights recorded</string>
+    <string name="sleep_stats_sum">%1$s · average %2$s</string>
+    <plurals name="n_nights">
+        <item quantity="one">%d night</item>
+        <item quantity="other">%d nights</item>
+    </plurals>
+    <string name="all">All</string>
+    <string name="hours_slept_7">Hours slept · last 7 nights</string>
+    <string name="sleep_note">Estimated from screen use: putting the phone down = going to bed; using it again = waking up. If you lie awake without touching it, it can\'t tell. Everything stays on this phone.</string>
+    <string name="rain_stats">Rain statistics</string>
+    <string name="rain_stats_sum">%1$s · %2$s in total</string>
+    <string name="last_7">Last 7 nights</string>
+    <string name="save_stats">Save statistics</string>
+    <string name="save_stats_sub">Rain and sleep; only on this phone</string>
+    <string name="delete_stats">Delete statistics</string>
+    <string name="delete_stats_q">Delete all rain and sleep statistics? This can\'t be undone.</string>
+
+    <!-- Despertador -->
+    <string name="alarm_enable_sub">Rings with an alarm tone, even if the phone is on silent</string>
+    <string name="time_latest">%s at the latest</string>
+    <string name="wake_cycle">Wake up at the end of a cycle</string>
+    <string name="wake_cycle_sub">Checks when you put the phone down and rings when your last %d-min cycle before that time ends</string>
+    <string name="can_ring_earlier">Can ring up to this much earlier</string>
+    <string name="tone">Tone</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="snooze">Snooze</string>
+    <string name="ramp">Volume rises over</string>
+    <string name="at_once">At once</string>
+    <string name="alarm_volume">Alarm volume</string>
+    <string name="test_alarm">Test alarm</string>
+    <string name="no_days_chosen">No day selected.</string>
+    <string name="next_adjusted">Next: %s · moved earlier to land at the end of a cycle</string>
+    <string name="next_smart">Next: %1$s at the latest. %2$d min before, it checks whether you are asleep and moves it to the end of a cycle.</string>
+    <string name="next_need_access">Next: %s. To fit it to your cycles it needs usage access.</string>
+    <string name="next_plain">Next: %s</string>
+    <string name="tone_title">Alarm tone</string>
+    <string name="no_tone_picker">This phone doesn\'t let you choose the tone</string>
+    <string name="allow_fullscreen">Allow the alarm to show on the lock screen</string>
+    <string name="usage_explain">To know when you fell asleep, the app needs to see when the screen turns on and off (Settings > Usage access > Nightfall Rain). It doesn\'t see which apps you use and nothing leaves the phone.</string>
+    <string name="allow_usage">Allow usage access</string>
+    <string name="usage_title">Usage access</string>
+    <string name="usage_dialog">To estimate your sleep, Nightfall Rain only reads when the screen turns on and off:\n\n• Putting the phone down at night counts as going to bed, and using it again as waking up.\n• With that it works out how long you slept, whether you fell asleep with the rain and at which point of the cycle the alarm rings.\n\nIt doesn\'t read which apps you use or their content. The data is stored only on this phone, is never sent anywhere and you can delete it in Sleep > Rain statistics.\n\nOn the next screen, find Nightfall Rain and turn the permission on.</string>
+    <string name="accept_continue">Accept and continue</string>
+    <string name="not_now">Not now</string>
+    <string name="allow_exact">Allow exact alarms</string>
+
+    <!-- Anoche -->
+    <string name="needs_android9">Needs Android 9 or later</string>
+    <string name="stats_disabled">Statistics turned off</string>
+    <string name="missing_usage">Usage access missing</string>
+    <string name="last_sum">%1$s · %2$s cycles</string>
+    <string name="no_data_yet">No data yet</string>
+    <string name="cycles_x">%s cycles</string>
+    <string name="ln_android9">Sleep analysis needs Android 9 or later.</string>
+    <string name="ln_stats_off">Statistics are turned off (in “Rain statistics”).</string>
+    <string name="ln_need_access">To see how long you slept, whether you fell asleep with the rain and in which cycle you woke up, the app needs to see when the screen turns on and off (Usage access). It doesn\'t see which apps you use and nothing leaves the phone.</string>
+    <string name="ln_no_night">No night recorded yet. It is worked out in the morning from when you put the phone down and when you used it again.</string>
+    <string name="goal_reached">You reached your goal of %s</string>
+    <string name="goal_missed">You were %1$s short of your goal of %2$s</string>
+    <string name="ln_times">You put the phone down at %1$s · fell asleep around %2$s · woke up at %3$s</string>
+    <string name="ln_no_wakings">No wake-ups with the phone</string>
+    <plurals name="ln_wakings">
+        <item quantity="one">You checked the phone once at night (%2$d min in total)</item>
+        <item quantity="other">You checked the phone %1$d times at night (%2$d min in total)</item>
+    </plurals>
+    <string name="ln_cycle_end">You woke up at the end of a cycle</string>
+    <string name="ln_mid_cycle">You woke up in the middle of a cycle (minute %1$d of %2$d)</string>
+    <string name="ln_alarm_off">You turned the alarm off at %s</string>
+    <plurals name="ln_alarm_snoozed">
+        <item quantity="one">You turned the alarm off at %2$s after snoozing it once</item>
+        <item quantity="other">You turned the alarm off at %2$s after snoozing it %1$d times</item>
+    </plurals>
+    <string name="rain_what">%1$s (%2$s, at %3$s)</string>
+    <string name="v_after">The rain started when you were already asleep: you played %s, probably after waking up in the early hours.</string>
+    <string name="v_slept_down">You fell asleep with the rain: you played %s with the phone already down.</string>
+    <string name="v_slept">You fell asleep with the rain: you played %1$s and put the phone down %2$d min later.</string>
+    <string name="v_ended">The rain ended before you fell asleep: you played %1$s and kept using the phone for %2$d min.</string>
+    <string name="v_try">Try %s or put the phone down earlier.</string>
+    <string name="v_try2">Try putting the phone down earlier.</string>
+    <string name="estimated">Estimated from screen use.</string>
+
+    <!-- Estadísticas de sueño -->
+    <string name="ss_need_access">Turn on usage access (in “Last night”) to start recording your sleep.</string>
+    <string name="ss_none">No nights recorded yet.</string>
+    <string name="ss_avg">You sleep %1$s on average (goal %2$s)</string>
+    <string name="ss_times">You fall asleep around %1$s and wake up around %2$s</string>
+    <string name="ss_reg_very">Very regular schedule: %s in the time you fall asleep</string>
+    <string name="ss_reg_fair">Fairly regular schedule: %s in the time you fall asleep</string>
+    <string name="ss_reg_irr">Irregular schedule: %s in the time you fall asleep</string>
+    <string name="ss_debt">Sleep debt: %1$s over %2$s</string>
+    <string name="ss_nodebt">No sleep debt: %1$s extra over %2$s</string>
+    <string name="ss_goal">You reach your goal on %d%% of nights</string>
+    <string name="ss_checks">You check the phone at night %s times on average</string>
+    <string name="ss_cycle">You wake up at the end of a cycle %d%% of the time</string>
+    <string name="ss_rain_vs">With rain you sleep %1$s; without rain, %2$s</string>
+    <string name="ss_phone_after">After starting the rain you keep using the phone for %d min on average</string>
+    <string name="ss_with_rain">You fall asleep with the rain playing on %d%% of nights</string>
+    <string name="ss_best">With %s you put the phone down soonest</string>
+    <string name="ss_snooze">You snooze the alarm %s times on average</string>
+
+    <!-- Calculadora -->
+    <string name="now">Now</string>
+    <string name="bed_at">I go to bed at…</string>
+    <string name="wake_at">Wake up at…</string>
+    <string name="your_age">Your age</string>
+    <string name="age_unset">Not set · 7–9 h</string>
+    <plurals name="age_value">
+        <item quantity="one">%1$d year · %2$s</item>
+        <item quantity="other">%1$d years · %2$s</item>
+    </plurals>
+    <string name="sleep_hours">Hours of sleep</string>
+    <string name="my_age">My age</string>
+    <string name="latency">Time to fall asleep (minutes)</string>
+    <string name="cycle_len">Cycle length</string>
+    <string name="calc_note">A cycle lasts about 90 minutes. Waking up at the end of one feels easier than in the middle. Recommended hours depend on age; sex, weight and height don\'t change them.</string>
+    <string name="go_to_bed_at">Go to bed at</string>
+    <string name="wake_up_at">Wake up at</string>
+    <string name="one_less">One cycle less</string>
+    <string name="recommended">Recommended</string>
+    <string name="one_more">One cycle more</string>
+    <plurals name="n_cycles">
+        <item quantity="one">%d cycle</item>
+        <item quantity="other">%d cycles</item>
+    </plurals>
+    <string name="tap_bed">Tap one so the rain starts by itself at that time.</string>
+    <string name="tap_wake">Tap one to set the alarm for that time.</string>
+    <string name="toast_rain_at">The rain will start by itself at %s</string>
+    <string name="toast_alarm_at">Alarm set for %s</string>
+    <string name="years">Years</string>
+
+    <!-- Estadísticas de la lluvia -->
+    <string name="rs_none">No nights recorded yet. Only sessions longer than a minute count.</string>
+    <string name="rs_fav">Favorite sound: %s</string>
+    <string name="rs_avg_stop">Turns off on average at %s</string>
+    <string name="rs_timer">With timer: %d%% of the time</string>
+
+    <!-- Ajustes -->
+    <string name="language">Language</string>
+    <string name="lang_system">Phone language</string>
+    <string name="fade_title">Fade out at the end</string>
+    <string name="fade_sum">Lowers the volume over %s</string>
+    <string name="fade_note">When the timer ends, the rain fades out little by little over this time.</string>
+    <string name="open_title">When opening the app</string>
+    <string name="open_play_s">Starts playing</string>
+    <string name="open_listen_s">Listens for a command</string>
+    <string name="open_nothing_s">Does nothing</string>
+    <string name="open_play">Start playing</string>
+    <string name="open_listen">Listen for a command</string>
+    <string name="nothing">Nothing</string>
+    <string name="open_note">This is what happens when you say “Ok Google, open Nightfall Rain”.</string>
+    <string name="pv_title">Phone volume</string>
+    <string name="pv_keep_s">Not changed</string>
+    <string name="pv_sum">Raises it up to %d%% when starting</string>
+    <string name="pv_keep">Don\'t change</string>
+    <string name="pv_note">It only raises it if it is lower, never lowers it. When it ends, it goes back to how it was.</string>
+    <string name="hp_title">Headphones</string>
+    <string name="hp_stop_s">Stops when they are disconnected</string>
+    <string name="hp_keep_s">Keeps playing through the speaker</string>
+    <string name="hp_toggle">Stop when disconnected</string>
+    <string name="hp_sub">Wired or Bluetooth; keeps it from suddenly playing through the speaker</string>
+    <string name="bs_title">Black screen</string>
+    <string name="bs_clock">With clock at %d%%</string>
+    <string name="bs_noclock">No clock</string>
+    <string name="bs_show">Show the time</string>
+    <string name="bs_show_sub">Very dim; it moves around so it doesn\'t mark the screen</string>
+    <string name="bs_bright">Clock brightness</string>
+    <string name="bs_test">Try the black screen</string>
+    <string name="widget">Widget</string>
+    <string name="widget_min">Button minutes</string>
+    <string name="widget_sound">Widget sound</string>
+    <string name="voice_title">Voice and “Ok Google”</string>
+    <string name="how_to">How to use it</string>
+    <string name="voice_help">• Say “Ok Google, open Nightfall Rain”: the app does what you chose in “When opening the app”.\n• With the microphone on Home you can say: “storm 45 minutes”, “sea one hour”, “distant drizzle half an hour”, “volume up”, “stop”.\n• In Quick Settings (swipe down twice from the top) you can add the “Rain” button.</string>
+    <string name="credits">Credits</string>
+    <string name="credits_sum">Recordings and licenses</string>
+    <string name="credit_public">%1$s: “%2$s”, %3$s, public domain</string>
+    <string name="credit_ezwa">%s: recordings by ezwa, public domain</string>
+    <string name="credits_source">All recordings come from Wikimedia Commons (commons.wikimedia.org). The trimmed CC BY-SA ones are shared under the same license.</string>
+
+    <!-- Alarma -->
+    <string name="phone_alarm">Phone alarm</string>
+    <string name="chosen_tone">Chosen tone</string>
+    <string name="snoozed">Alarm snoozed</string>
+    <string name="rings_again">Rings again at %s</string>
+    <string name="off_now">Turn off now</string>
+    <string name="snooze_n">Snooze %d min</string>
+    <string name="turn_off">Turn off</string>
+    <string name="good_morning">Good morning</string>
+    <string name="wake_slept">You slept about %1$d h %2$d min · %3$s cycles</string>
+    <string name="at_cycle_end">at the end of a cycle</string>
+</resources>
