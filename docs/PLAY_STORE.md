@@ -10,8 +10,8 @@ Ya hecho:
 - [x] Gesto "atrás" adaptado a Android 16 (con targetSdk 36 ya no se llama a `onBackPressed`).
 - [x] Aviso con "Aceptar y continuar" antes de mandar al permiso de Acceso al uso (lo pide la política de datos de usuario).
 - [x] `bundleRelease` compila. Sin la llave sale **sin firmar** y Play no lo acepta. Con la llave sale firmado.
-- [x] Ícono de 512 × 512 y gráfico destacado de 1024 × 500 en `play/`.
-- [x] Política de privacidad en `play/politica-privacidad.html` y publicada en el sitio de la app (ver `play/README.md`).
+- [x] Ícono de 512 × 512 y gráfico destacado de 1024 × 500 en `docs/img/`.
+- [x] Política de privacidad en `docs/privacidad.html` y `docs/privacy.html`, publicadas en el sitio.
 - [x] Textos de la ficha y respuestas a los formularios, más abajo.
 
 Te toca a vos:
@@ -58,7 +58,7 @@ Sale en `app/build/outputs/bundle/release/app-release.aab`. Ese es el archivo qu
 **Cada subida necesita un `versionCode` mayor** (`app/build.gradle.kts`).
 
 ## 4. Ficha de la tienda
-Los textos están en **`play/ficha-tienda.md`**, en 6 idiomas: inglés (predeterminado), español, alemán, italiano, francés y portugués.
+Los textos están en **`docs/ficha-play.md`**, en 6 idiomas: inglés (predeterminado), español, alemán, italiano, francés y portugués.
 Ese archivo también explica cómo cargarlos en Play Console.
 
 **Categoría:** Salud y bienestar
@@ -104,11 +104,11 @@ Pegá el enlace en Play Console → Contenido de la app → Política de privaci
 Las grabaciones CC BY y CC BY-SA aparecen con autor y licencia en Ajustes › Créditos. No hace falta declararlas en Play.
 
 ## 7. Recursos gráficos
-- **Ícono 512 × 512:** `play/icono-512.png`.
-- **Gráfico destacado 1024 × 500:** `play/grafico-destacado-1024x500.png`.
+- **Ícono 512 × 512:** `docs/img/icono-512.png`.
+- **Gráfico destacado 1024 × 500:** `docs/img/grafico-destacado-1024x500.png`.
 - **Capturas ya listas (5 por idioma):**
-  - Inglés (ficha por defecto, en-US): `play/promo-en/` (1080 × 1920, con título) o `play/capturas-en/` (crudas).
-  - Español: `play/promo/` o `play/capturas/`.
+  - Inglés (ficha por defecto, en-US): `docs/img/promo-en/` (1080 × 1920, con título) o `docs/img/capturas-en/` (crudas).
+  - Español: `docs/img/promo/` o `docs/img/capturas/`.
   - Alemán, italiano, francés y portugués: si no se suben capturas propias, Play muestra las de la ficha por defecto (inglés).
 - **Capturas del teléfono:** mínimo 2, mejor 4 a 6, en vertical. Se sacan con encendido + bajar volumen. Sugeridas:
   1. Inicio sonando, con la cuenta atrás.

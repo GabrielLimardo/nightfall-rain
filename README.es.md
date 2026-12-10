@@ -1,7 +1,7 @@
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
 <p align="center">
-  <img src="img/grafico-destacado.png" alt="Nightfall Rain: lluvia para dormir y un despertador que respeta tus ciclos de sueño" width="720">
+  <img src="docs/img/grafico-destacado.png" alt="Nightfall Rain: lluvia para dormir y un despertador que respeta tus ciclos de sueño" width="720">
 </p>
 
 <p align="center">
@@ -47,11 +47,11 @@
 ## Capturas
 
 <p align="center">
-  <img src="img/promo/1-inicio.png" width="19%" alt="Lluvia para dormir: elige un sonido, pon un tiempo y duérmete">
-  <img src="img/promo/2-sonidos.png" width="19%" alt="Más de 30 sonidos">
-  <img src="img/promo/3-mezclas.png" width="19%" alt="Tus propias mezclas">
-  <img src="img/promo/4-despertador.png" width="19%" alt="Despierta al final de un ciclo">
-  <img src="img/promo/5-calculadora.png" width="19%" alt="Calcula tus ciclos">
+  <img src="docs/img/promo/1-inicio.png" width="19%" alt="Lluvia para dormir: elige un sonido, pon un tiempo y duérmete">
+  <img src="docs/img/promo/2-sonidos.png" width="19%" alt="Más de 30 sonidos">
+  <img src="docs/img/promo/3-mezclas.png" width="19%" alt="Tus propias mezclas">
+  <img src="docs/img/promo/4-despertador.png" width="19%" alt="Despierta al final de un ciclo">
+  <img src="docs/img/promo/5-calculadora.png" width="19%" alt="Calcula tus ciclos">
 </p>
 
 <details>
@@ -59,7 +59,7 @@
 
 | Inicio | Sonidos | Mezclas | Despertador | Calculadora |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="img/capturas/1-inicio.png" width="160" alt="Pantalla de inicio con el botón de reproducir y el temporizador"> | <img src="img/capturas/2-sonidos.png" width="160" alt="Lista de sonidos suaves"> | <img src="img/capturas/3-mezclas.png" width="160" alt="Editor de mezclas con tres capas"> | <img src="img/capturas/4-despertador.png" width="160" alt="Ajustes del despertador por ciclos"> | <img src="img/capturas/5-calculadora.png" width="160" alt="Calculadora de ciclos de sueño"> |
+| <img src="docs/img/capturas/1-inicio.png" width="160" alt="Pantalla de inicio con el botón de reproducir y el temporizador"> | <img src="docs/img/capturas/2-sonidos.png" width="160" alt="Lista de sonidos suaves"> | <img src="docs/img/capturas/3-mezclas.png" width="160" alt="Editor de mezclas con tres capas"> | <img src="docs/img/capturas/4-despertador.png" width="160" alt="Ajustes del despertador por ciclos"> | <img src="docs/img/capturas/5-calculadora.png" width="160" alt="Calculadora de ciclos de sueño"> |
 
 </details>
 
@@ -84,7 +84,7 @@
 
 ## Despertar por ciclos
 
-<p align="center"><img src="img/ciclos.svg" width="100%" alt="Te dormiste a las 00:40; con ciclos de 90 minutos y límite a las 07:00, la alarma suena a las 06:40, al final del cuarto ciclo."></p>
+<p align="center"><img src="docs/img/ciclos.svg" width="100%" alt="Te dormiste a las 00:40; con ciclos de 90 minutos y límite a las 07:00, la alarma suena a las 06:40, al final del cuarto ciclo."></p>
 
 El sueño va en ciclos de unos 90 minutos. Despertar al final de uno se siente mucho más fácil que en mitad del sueño
 profundo. Eliges la hora **máxima** y la app adelanta la alarma al final del último ciclo antes de esa hora.
@@ -253,4 +253,7 @@ El resto de los sonidos se generan en el teléfono (síntesis en tiempo real).
 
 ---
 
-<sub>Este repositorio contiene la página, la [ficha de Google Play](ficha-play.md) y las versiones descargables de la app.</sub>
+## Código abierto
+Nightfall Rain es software libre bajo la [GPL-3.0](LICENSE). El código Android está en `app/`, la página en [`docs/`](docs/) y las versiones descargables en [Releases](https://github.com/GabrielLimardo/nightfall-rain/releases). Las grabaciones de audio conservan sus propias licencias: ver [NOTICE](NOTICE.md). ¿Querés ayudar? Leé [CONTRIBUTING](CONTRIBUTING.md) y abrí un [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
+
+<sub>Este repositorio también contiene la [ficha de Google Play](docs/ficha-play.md).</sub>

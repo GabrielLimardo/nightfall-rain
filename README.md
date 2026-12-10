@@ -1,7 +1,7 @@
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-  <img src="img/grafico-destacado.png" alt="Nightfall Rain: rain sounds to sleep and an alarm that respects your sleep cycles" width="720">
+  <img src="docs/img/grafico-destacado.png" alt="Nightfall Rain: rain sounds to sleep and an alarm that respects your sleep cycles" width="720">
 </p>
 
 <p align="center">
@@ -47,11 +47,11 @@
 ## Screenshots
 
 <p align="center">
-  <img src="img/promo-en/1-inicio.png" width="19%" alt="Rain to sleep: pick a sound, set a time and fall asleep">
-  <img src="img/promo-en/2-sonidos.png" width="19%" alt="More than 30 sounds">
-  <img src="img/promo-en/3-mezclas.png" width="19%" alt="Your own mixes">
-  <img src="img/promo-en/4-despertador.png" width="19%" alt="Wake up at the end of a cycle">
-  <img src="img/promo-en/5-calculadora.png" width="19%" alt="Work out your cycles">
+  <img src="docs/img/promo-en/1-inicio.png" width="19%" alt="Rain to sleep: pick a sound, set a time and fall asleep">
+  <img src="docs/img/promo-en/2-sonidos.png" width="19%" alt="More than 30 sounds">
+  <img src="docs/img/promo-en/3-mezclas.png" width="19%" alt="Your own mixes">
+  <img src="docs/img/promo-en/4-despertador.png" width="19%" alt="Wake up at the end of a cycle">
+  <img src="docs/img/promo-en/5-calculadora.png" width="19%" alt="Work out your cycles">
 </p>
 
 ## Features
@@ -75,7 +75,7 @@
 
 ## Waking up by cycles
 
-<p align="center"><img src="img/ciclos-en.svg" width="100%" alt="You fell asleep at 00:40; with 90-minute cycles and a 07:00 limit, the alarm rings at 06:40, at the end of the fourth cycle."></p>
+<p align="center"><img src="docs/img/ciclos-en.svg" width="100%" alt="You fell asleep at 00:40; with 90-minute cycles and a 07:00 limit, the alarm rings at 06:40, at the end of the fourth cycle."></p>
 
 Sleep comes in cycles of about 90 minutes. Waking up at the end of one feels much easier than in the middle of deep
 sleep. You choose the **latest** time and the app moves the alarm to the end of your last cycle before then.
@@ -244,4 +244,7 @@ The other sounds are generated on the phone (real-time synthesis).
 
 ---
 
-<sub>This repository holds the website, the [Google Play listing](ficha-play.md) and the downloadable versions of the app. The app's source code is kept in a separate repository.</sub>
+## Open source
+Nightfall Rain is free software under the [GPL-3.0](LICENSE). The Android code is in `app/`, the website is in [`docs/`](docs/) and the downloadable versions are in [Releases](https://github.com/GabrielLimardo/nightfall-rain/releases). Audio recordings keep their own licenses: see [NOTICE](NOTICE.md). Want to help? Read [CONTRIBUTING](CONTRIBUTING.md) and open an [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
+
+<sub>This repository also holds the [Google Play listing](docs/ficha-play.md).</sub>
