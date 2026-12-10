@@ -21,6 +21,9 @@ class Ui(val ctx: Context) {
     val refreshers = ArrayList<() -> Unit>()
 
     fun dp(v: Int) = (v * ctx.resources.displayMetrics.density).toInt()
+
+    /** Ancho de contenido: el de la ventana, con tope en [maxDp] para que en tablets y pantallas anchas no se estire. */
+    fun contentWidth(maxDp: Int = 600): Int = dp(minOf(ctx.resources.configuration.screenWidthDp, maxDp))
     fun color(id: Int) = ctx.getColor(id)
 
     val wrap = ViewGroup.LayoutParams.WRAP_CONTENT

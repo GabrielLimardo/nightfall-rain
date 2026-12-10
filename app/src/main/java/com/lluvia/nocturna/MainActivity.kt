@@ -183,7 +183,7 @@ class MainActivity : Activity() {
             navItems += item
         }
         col.addView(nav, LinearLayout.LayoutParams(-1, -2))
-        root.addView(col, FrameLayout.LayoutParams(-1, -1))
+        root.addView(col, FrameLayout.LayoutParams(ui.contentWidth(), -1, Gravity.CENTER_HORIZONTAL))
 
         // Respeta la barra de estado y la de navegación (Android 15+ dibuja de borde a borde).
         col.setOnApplyWindowInsetsListener { _, insets ->
@@ -987,8 +987,8 @@ class MainActivity : Activity() {
                 if (black == null) return
                 clock.text = fmt.format(Date())
                 // Cambia un poco de sitio cada minuto para no marcar la pantalla OLED.
-                clock.translationX = (Random.nextFloat() - .5f) * ui.dp(120)
-                clock.translationY = (Random.nextFloat() - .5f) * ui.dp(300)
+                clock.translationX = (Random.nextFloat() - .5f) * minOf(ui.dp(120).toFloat(), fl.width * 0.3f)
+                clock.translationY = (Random.nextFloat() - .5f) * minOf(ui.dp(300).toFloat(), fl.height * 0.6f)
                 handler.postDelayed(this, 60_000)
             }
         }

@@ -47,19 +47,25 @@
 ## Capturas
 
 <p align="center">
-  <img src="docs/img/promo/1-inicio.png" width="19%" alt="Lluvia para dormir: elige un sonido, pon un tiempo y duérmete">
-  <img src="docs/img/promo/2-sonidos.png" width="19%" alt="Más de 30 sonidos">
-  <img src="docs/img/promo/3-mezclas.png" width="19%" alt="Tus propias mezclas">
-  <img src="docs/img/promo/4-despertador.png" width="19%" alt="Despierta al final de un ciclo">
-  <img src="docs/img/promo/5-calculadora.png" width="19%" alt="Calcula tus ciclos">
+  <img src="docs/img/promo/1-inicio.png" width="32%" alt="Lluvia para dormir: elige un sonido, pon un tiempo y duérmete">
+  <img src="docs/img/promo/2-sonidos.png" width="32%" alt="Más de 30 sonidos">
+  <img src="docs/img/promo/3-mezclas.png" width="32%" alt="Tus propias mezclas">
+  <br>
+  <img src="docs/img/promo/4-despertador.png" width="32%" alt="Despierta al final de un ciclo">
+  <img src="docs/img/promo/5-calculadora.png" width="32%" alt="Calcula tus ciclos">
 </p>
 
 <details>
 <summary>Capturas sin marco</summary>
 
-| Inicio | Sonidos | Mezclas | Despertador | Calculadora |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="docs/img/capturas/1-inicio.png" width="160" alt="Pantalla de inicio con el botón de reproducir y el temporizador"> | <img src="docs/img/capturas/2-sonidos.png" width="160" alt="Lista de sonidos suaves"> | <img src="docs/img/capturas/3-mezclas.png" width="160" alt="Editor de mezclas con tres capas"> | <img src="docs/img/capturas/4-despertador.png" width="160" alt="Ajustes del despertador por ciclos"> | <img src="docs/img/capturas/5-calculadora.png" width="160" alt="Calculadora de ciclos de sueño"> |
+<p align="center">
+  <img src="docs/img/capturas/1-inicio.png" width="32%" alt="Pantalla de inicio con el botón de reproducir y el temporizador">
+  <img src="docs/img/capturas/2-sonidos.png" width="32%" alt="Lista de sonidos suaves">
+  <img src="docs/img/capturas/3-mezclas.png" width="32%" alt="Editor de mezclas con tres capas">
+  <br>
+  <img src="docs/img/capturas/4-despertador.png" width="32%" alt="Ajustes del despertador por ciclos">
+  <img src="docs/img/capturas/5-calculadora.png" width="32%" alt="Calculadora de ciclos de sueño">
+</p>
 
 </details>
 

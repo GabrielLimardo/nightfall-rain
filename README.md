@@ -47,11 +47,12 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/img/promo-en/1-inicio.png" width="19%" alt="Rain to sleep: pick a sound, set a time and fall asleep">
-  <img src="docs/img/promo-en/2-sonidos.png" width="19%" alt="More than 30 sounds">
-  <img src="docs/img/promo-en/3-mezclas.png" width="19%" alt="Your own mixes">
-  <img src="docs/img/promo-en/4-despertador.png" width="19%" alt="Wake up at the end of a cycle">
-  <img src="docs/img/promo-en/5-calculadora.png" width="19%" alt="Work out your cycles">
+  <img src="docs/img/promo-en/1-inicio.png" width="32%" alt="Rain to sleep: pick a sound, set a time and fall asleep">
+  <img src="docs/img/promo-en/2-sonidos.png" width="32%" alt="More than 30 sounds">
+  <img src="docs/img/promo-en/3-mezclas.png" width="32%" alt="Your own mixes">
+  <br>
+  <img src="docs/img/promo-en/4-despertador.png" width="32%" alt="Wake up at the end of a cycle">
+  <img src="docs/img/promo-en/5-calculadora.png" width="32%" alt="Work out your cycles">
 </p>
 
 ## Features

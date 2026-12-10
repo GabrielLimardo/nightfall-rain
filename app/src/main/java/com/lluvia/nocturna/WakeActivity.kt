@@ -29,7 +29,6 @@ class WakeActivity : Activity() {
 
         val col = ui.vbox().apply {
             gravity = Gravity.CENTER
-            setBackgroundColor(getColor(R.color.bg))
             setPadding(ui.dp(28), ui.dp(28), ui.dp(28), ui.dp(28))
         }
         col.addView(ui.text(t(R.string.good_morning), 18f, R.color.muted).apply { gravity = Gravity.CENTER }, ui.lp())
@@ -41,7 +40,12 @@ class WakeActivity : Activity() {
             .apply { gravity = Gravity.CENTER; textSize = 20f }, LinearLayout.LayoutParams(-1, ui.dp(64)).apply { topMargin = ui.dp(40) })
         col.addView(ui.button(t(R.string.snooze_n, Rain.wakeSnooze)) { AlarmService.act(this, AlarmService.ACTION_SNOOZE); finish() }
             .apply { gravity = Gravity.CENTER; textSize = 16f }, LinearLayout.LayoutParams(-1, ui.dp(54)).apply { topMargin = ui.dp(12) })
-        setContentView(col)
+        // Se desplaza si la pantalla es baja (horizontal, ventana partida) y no se estira en pantallas anchas.
+        val scroll = android.widget.ScrollView(this).apply {
+            isFillViewport = true; setBackgroundColor(getColor(R.color.bg))
+            addView(col, android.widget.FrameLayout.LayoutParams(ui.contentWidth(480), -1, Gravity.CENTER_HORIZONTAL))
+        }
+        setContentView(scroll)
         // Android 13+: el gesto atrás no cierra la alarma (con targetSdk 36 no se llama a onBackPressed).
         if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { }
