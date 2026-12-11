@@ -32,7 +32,7 @@ object Store {
     @Volatile private var connected = false
 
     fun init(ctx: Context) {
-        if (client != null) { if (connected) refresh(ctx.applicationContext); return }
+        if (client != null) { if (connected) { refresh(ctx.applicationContext); queryProducts(ctx.applicationContext) }; return }
         val app = ctx.applicationContext
         val c = BillingClient.newBuilder(app)
             .setListener { result, purchases ->
@@ -45,7 +45,7 @@ object Store {
         c.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
                 connected = result.responseCode == BillingClient.BillingResponseCode.OK
-                if (connected) { refresh(app); queryProducts() }
+                if (connected) { refresh(app); queryProducts(app) }
                 notifyChanged()
             }
             override fun onBillingServiceDisconnected() { connected = false; notifyChanged() }
@@ -78,14 +78,16 @@ object Store {
         }
     }
 
-    private fun queryProducts() {
+    private fun queryProducts(ctx: Context) {
         val c = client ?: return
         val products = (listOf(Plus.PLUS) + Plus.TIPS).map {
             QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(BillingClient.ProductType.INAPP).build()
         }
         c.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(products).build()) { r, res ->
             if (r.responseCode == BillingClient.BillingResponseCode.OK) {
-                synchronized(details) { res.productDetailsList.forEach { details[it.productId] = it } }
+                synchronized(details) { details.clear(); res.productDetailsList.forEach { details[it.productId] = it } }
+                // Interruptor remoto: el producto "plus" activo en Play Console = se empieza a cobrar Plus.
+                Plus.onCatalog(ctx, details.containsKey(Plus.PLUS))
             }
             notifyChanged()
         }

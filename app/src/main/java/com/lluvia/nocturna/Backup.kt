@@ -17,7 +17,7 @@ object Backup {
     const val FORMAT = 1
     val FILES = listOf("stats.jsonl", "sleep.jsonl", "alarms.jsonl")
     /** Estado de este teléfono que no tiene sentido copiar (la compra de Plus la restaura Google Play). */
-    val SKIP = setOf("wakeAdjusted", "alarmSnoozes", "plus")
+    val SKIP = setOf("wakeAdjusted", "alarmSnoozes", "plus", "paywallSince", "graceUntil")
 
     data class Data(val prefs: Map<String, Any>, val files: Map<String, String>)
 

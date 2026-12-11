@@ -145,6 +145,15 @@ Solo la versión `play` usa Google Play Billing. La `foss` (GitHub) trae todo in
 5. **Seguridad de los datos:** las compras las procesa Google; la app no recopila ni comparte datos. Revisar si Play pide declarar "Historial de compras" y responder en consecuencia.
 6. La versión `play` quita los permisos INTERNET y ACCESS_NETWORK_STATE (`app/src/play/AndroidManifest.xml`). Si las compras fallaran en la prueba cerrada, hay que volver a ponerlos y actualizar la política de privacidad y la ficha de Seguridad de los datos.
 
+
+### Interruptor remoto de Plus (sin internet)
+- Mientras el producto `plus` **no esté activo** en Play Console (o no exista), Plus es **gratis para todos** en la versión de Play.
+- El día que se **activa** `plus` en Play Console, cada app lo detecta la próxima vez que se abre (la consulta la hace la app de Play Store, no esta app) y Plus pasa a cobrarse.
+- Quien ya tenía la app instalada desde antes conserva Plus gratis **30 días** desde que la app vio el cambio, con un aviso en Ajustes › Apoyar. Las instalaciones nuevas no tienen gracia.
+- Si se **desactiva** `plus` otra vez, vuelve a ser gratis para todos. Quien ya lo compró lo conserva siempre.
+- Sin conexión o sin Play Store no cambia nada: la app se queda en el último estado que vio.
+- La versión libre (APK de GitHub / F-Droid) no tiene pagos: Plus siempre incluido.
+
 ## 9. Después de publicar
 - Las acciones de "Ok Google" (`res/xml/shortcuts.xml`) pueden tardar unos días en activarse.
 - Para cada actualización: subir `versionCode` y `versionName`, `./gradlew clean bundlePlayRelease` y subir a la pista que toque.

@@ -1035,8 +1035,12 @@ class MainActivity : Activity() {
         supportIdx = acc.section(t(R.string.support_title), {
             when {
                 !Store.HAS_BILLING -> t(R.string.support_sum_free)
-                Plus.active(this) -> t(R.string.plus_active)
-                else -> t(R.string.support_sum)
+                else -> when (Plus.state(this)) {
+                    Plus.State.PURCHASED -> t(R.string.plus_active)
+                    Plus.State.FREE_FOR_ALL -> t(R.string.plus_free_sum)
+                    Plus.State.GRACE -> t(R.string.plus_grace_sum, fmtDate(Plus.graceUntil(this)))
+                    Plus.State.LOCKED -> t(R.string.support_sum)
+                }
             }
         }, { b -> supportBox = ui.vbox(); b.addView(supportBox); fillSupport() })
         acc.section(t(R.string.about_title), { t(R.string.about_sum, appVersion()) }, { b ->
@@ -1081,9 +1085,13 @@ class MainActivity : Activity() {
             return
         }
         b.addView(ui.text(t(R.string.plus_what), 13f, R.color.muted))
-        if (Plus.active(this)) {
+        val st = Plus.state(this)
+        if (st == Plus.State.PURCHASED) {
             b.addView(ui.text(t(R.string.plus_active), 15f, R.color.accent, bold = true), ui.lp(top = 10))
+        } else if (st == Plus.State.FREE_FOR_ALL) {
+            b.addView(ui.text(t(R.string.plus_free_now), 15f, R.color.accent, bold = true), ui.lp(top = 10))
         } else {
+            if (st == Plus.State.GRACE) b.addView(ui.text(t(R.string.plus_grace, fmtDate(Plus.graceUntil(this))), 14f, R.color.accent), ui.lp(top = 10))
             val price = Store.price(Plus.PLUS)
             b.addView(ui.button(if (price != null) t(R.string.plus_buy_price, price) else t(R.string.plus_buy), primary = true) {
                 if (!Store.buy(this, Plus.PLUS)) toast(t(R.string.store_unavailable))
@@ -1101,6 +1109,8 @@ class MainActivity : Activity() {
         b.addView(row, ui.lp(top = 8))
         if (!Store.ready()) b.addView(ui.text(t(R.string.store_unavailable), 12f, R.color.muted), ui.lp(top = 8))
     }
+
+    private fun fmtDate(t: Long) = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, App.locale()).format(Date(t))
 
     private fun openUrl(url: String) {
         try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: ActivityNotFoundException) { toast(url) }

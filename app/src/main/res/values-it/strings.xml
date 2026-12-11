@@ -443,4 +443,8 @@
     <string name="about_source">Codice sorgente</string>
     <string name="about_issue">Segnala un problema o suggerisci qualcosa</string>
     <string name="about_privacy">Informativa sulla privacy</string>
+    <string name="plus_free_sum">Plus è gratis per tutti per ora</string>
+    <string name="plus_free_now">Plus è gratis per tutti per ora. Goditelo!</string>
+    <string name="plus_grace_sum">Plus gratis fino al %1$s</string>
+    <string name="plus_grace">Plus ora è un acquisto unico. Visto che avevi già l\'app, resta gratis per te fino al %1$s.</string>
 </resources>

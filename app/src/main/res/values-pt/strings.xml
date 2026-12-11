@@ -443,4 +443,8 @@
     <string name="about_source">Código-fonte</string>
     <string name="about_issue">Relatar um problema ou sugerir algo</string>
     <string name="about_privacy">Política de privacidade</string>
+    <string name="plus_free_sum">Plus é grátis para todos por enquanto</string>
+    <string name="plus_free_now">Plus é grátis para todos por enquanto. Aproveite!</string>
+    <string name="plus_grace_sum">Plus grátis até %1$s</string>
+    <string name="plus_grace">Plus agora é uma compra única. Como você já tinha o app, continua grátis para você até %1$s.</string>
 </resources>

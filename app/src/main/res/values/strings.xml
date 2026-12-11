@@ -462,4 +462,8 @@
     <string name="about_source">Source code</string>
     <string name="about_issue">Report a problem or suggest something</string>
     <string name="about_privacy">Privacy policy</string>
+    <string name="plus_free_sum">Plus is free for everyone for now</string>
+    <string name="plus_free_now">Plus is free for everyone for now. Enjoy it!</string>
+    <string name="plus_grace_sum">Plus free until %1$s</string>
+    <string name="plus_grace">Plus is now a one-time purchase. Since you already had the app, you keep it free until %1$s.</string>
 </resources>
