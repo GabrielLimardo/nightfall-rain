@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Versión de Google Play. La biblioteca de Play Billing agrega INTERNET y ACCESS_NETWORK_STATE, pero las compras
+  pasan por la app de Play Store (que sí tiene internet), no por esta. Se quitan para mantener la promesa
+  "sin internet": la app no puede mandar nada a ningún lado.
+  Si en la prueba cerrada de Play las compras fallaran sin estos permisos, hay que volver a ponerlos y actualizar
+  la política de privacidad y la ficha de Seguridad de los datos.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+</manifest>

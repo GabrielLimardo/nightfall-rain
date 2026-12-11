@@ -98,17 +98,20 @@ class Ui(val ctx: Context) {
         return box
     }
 
-    /** Selector de días L M X J V S D (bit 0 = lunes). */
+    /** Selector de días Lu Ma Mi Ju Vi Sá Do (bit 0 = lunes). Cada botón dice el nombre completo del día para TalkBack. */
     fun days(get: () -> Int, set: (Int) -> Unit): View {
         val row = hbox()
+        // DateFormatSymbols: domingo = 1 ... sábado = 7  ->  lunes = 0 ... domingo = 6
+        val full = java.text.DateFormatSymbols(App.locale()).weekdays.let { w -> (0..6).map { w[(it + 1) % 7 + 1] } }
         val views = Rain.DAY_LETTERS.mapIndexed { i, d ->
-            text(d, 13f, bold = true).apply {
+            text(d, 12f, bold = true).apply {
                 gravity = Gravity.CENTER
+                contentDescription = full[i]
                 setTextColor(ctx.getColorStateList(R.color.chip_text))
                 setBackgroundResource(R.drawable.bg_chip)
                 isClickable = true
                 setOnClickListener { set(get() xor (1 shl i)) }
-                row.addView(this, LinearLayout.LayoutParams(dp(36), dp(36)).apply { marginEnd = dp(6) })
+                row.addView(this, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginEnd = dp(5) })
             }
         }
         refreshers += { views.forEachIndexed { i, v -> v.isSelected = get() and (1 shl i) != 0 } }
@@ -153,7 +156,8 @@ class Accordion(private val ui: Ui) {
     private val bodies = ArrayList<View>()
     private val arrows = ArrayList<TextView>()
 
-    fun section(title: String, summary: () -> String, build: (LinearLayout) -> Unit, open: Boolean = false) {
+    /** Agrega una sección y devuelve su número (para abrirla desde otro lado con [open]). */
+    fun section(title: String, summary: () -> String, build: (LinearLayout) -> Unit, open: Boolean = false): Int {
         val header = ui.hbox().apply {
             setPadding(ui.dp(4), ui.dp(14), ui.dp(4), ui.dp(14))
             isClickable = true; isFocusable = true
@@ -176,7 +180,11 @@ class Accordion(private val ui: Ui) {
         bodies += body; arrows += arrow
         ui.refreshers += { sum.text = summary() }
         if (open) toggle(idx)
+        return idx
     }
+
+    /** Abre la sección [idx] (cerrando las demás) si no estaba abierta. */
+    fun open(idx: Int) { if (bodies[idx].visibility != View.VISIBLE) toggle(idx) }
 
     fun toggle(idx: Int) {
         val opening = bodies[idx].visibility != View.VISIBLE

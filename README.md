@@ -73,6 +73,9 @@
 - **Black screen** for sleeping, with a very dim clock that moves around. Ideal for OLED screens.
 - **Shortcuts:** widget, Quick Settings button, "Ok Google" and voice commands in 6 languages.
 - **Headphones:** if they disconnect, the sound stops so it doesn't suddenly blast through the speaker.
+- **Backup:** export and import your settings, mixes and statistics to a file you choose.
+- **Suggested mixes** to start from, and a **bedtime reminder**.
+- **Battery help by brand:** how to keep the alarm and the rain from being killed on your phone.
 
 ## Waking up by cycles
 
@@ -227,6 +230,11 @@ The other sounds are generated on the phone (real-time synthesis).
 
 ## Versions
 
+**2.5** (December 2026)
+- Backup: export and import (settings, mixes and statistics).
+- Suggested mixes, bedtime reminder and battery help by phone brand.
+- Nightfall Plus on Google Play (optional one-time payment) and tips; the free version includes everything.
+
 **2.4** (December 2026)
 - The app is in 6 languages: English, Spanish, German, Italian, French and Portuguese, with a picker in Settings › Language.
 - Voice commands in all 6 languages.
@@ -246,6 +254,6 @@ The other sounds are generated on the phone (real-time synthesis).
 ---
 
 ## Open source
-Nightfall Rain is free software under the [GPL-3.0](LICENSE). The Android code is in `app/`, the website is in [`docs/`](docs/) and the downloadable versions are in [Releases](https://github.com/GabrielLimardo/nightfall-rain/releases). Audio recordings keep their own licenses: see [NOTICE](NOTICE.md). Want to help? Read [CONTRIBUTING](CONTRIBUTING.md) and open an [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
+Nightfall Rain is free software under the [GPL-3.0](LICENSE). It builds in two flavors: `foss` (the GitHub APK, no Google libraries, everything included) and `play` (Google Play Billing for Plus and tips). The GitHub APK comes from `assembleFossRelease`. The Android code is in `app/`, the website is in [`docs/`](docs/) and the downloadable versions are in [Releases](https://github.com/GabrielLimardo/nightfall-rain/releases). Audio recordings keep their own licenses: see [NOTICE](NOTICE.md). Want to help? Read [CONTRIBUTING](CONTRIBUTING.md) and open an [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
 
 <sub>This repository also holds the [Google Play listing](docs/ficha-play.md).</sub>

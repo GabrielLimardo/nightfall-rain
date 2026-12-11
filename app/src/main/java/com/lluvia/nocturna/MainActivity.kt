@@ -77,6 +77,11 @@ class MainActivity : Activity() {
     // Pantalla negra
     private var black: FrameLayout? = null
 
+    // Ajustes: para abrir "Apoyar" desde una función Plus
+    private lateinit var settingsAcc: Accordion
+    private var supportIdx = 0
+    private lateinit var supportBox: LinearLayout
+
     private var wasPlaying = false
     private var askedPermission = false
     private var pendingListen = false
@@ -97,6 +102,9 @@ class MainActivity : Activity() {
         registerBack()
         askedPermission = askNotificationPermission()
         Scheduler.schedule(this)
+        Store.listener = { if (!isFinishing) { fillSupport(); render() } }
+        Store.onPurchased = { id -> toast(t(if (id == Plus.PLUS) R.string.plus_thanks else R.string.tip_thanks)); fillSupport(); render() }
+        Store.init(this)
         showTab(0)
         render()
         if (savedInstanceState == null) handleIntent(intent, fresh = true)
@@ -112,6 +120,8 @@ class MainActivity : Activity() {
         super.onResume()
         // Vuelve de Ajustes (acceso al uso, alarmas): se recalcula.
         if (tab == 3) refreshSleep()
+        Store.init(this)
+        fillSupport()
         render()
         handler.post(uiTick)
         rainView.start()
@@ -219,6 +229,7 @@ class MainActivity : Activity() {
         tabViews.forEachIndexed { k, v -> v.visibility = if (k == i) View.VISIBLE else View.GONE }
         navItems.forEachIndexed { k, v -> v.isSelected = k == i }
         if (i == 3) { refreshStats(); refreshSleep() }
+        if (i == 2 && editing == null) buildMixes()
         render()
     }
 
@@ -249,7 +260,23 @@ class MainActivity : Activity() {
         hintRow.addView(ui.text(t(R.string.change), 13f, R.color.accent))
         card.addView(stateText); card.addView(nameText, ui.lp(top = 2)); card.addView(hintRow, ui.lp(top = 4))
         col.addView(card)
-        col.addView(ui.space(.7f))
+        // Qué viene esta noche (alarma, inicio automático): llena el hueco y lleva a Sueño.
+        val upcoming = ui.text("", 13f, R.color.accent).apply {
+            setPadding(ui.dp(4), ui.dp(10), ui.dp(4), ui.dp(4))
+            isClickable = true; isFocusable = true
+            setOnClickListener { showTab(3) }
+        }
+        col.addView(upcoming)
+        ui.refreshers += {
+            val parts = listOfNotNull(
+                Scheduler.nextWake(this)?.let { t(R.string.home_alarm, SimpleDateFormat("EEE HH:mm", Locale.getDefault()).format(Date(it))) },
+                Scheduler.next(Rain.nightHour, Rain.nightMinute, Rain.nightDays)?.takeIf { Rain.nightEnabled }
+                    ?.let { t(R.string.home_night, Rain.fmtTime(Rain.nightHour, Rain.nightMinute)) },
+            )
+            upcoming.text = parts.joinToString("  ·  ")
+            upcoming.visibility = if (parts.isEmpty()) View.GONE else View.VISIBLE
+        }
+        col.addView(ui.space(.6f))
 
         playBtn = ImageView(this).apply {
             setBackgroundResource(R.drawable.bg_play_big)
@@ -261,7 +288,7 @@ class MainActivity : Activity() {
         col.addView(playBtn, LinearLayout.LayoutParams(ui.dp(104), ui.dp(104)).apply { gravity = Gravity.CENTER_HORIZONTAL })
         countText = ui.text("", 14f, R.color.muted).apply { gravity = Gravity.CENTER }
         col.addView(countText, ui.lp(top = 12))
-        col.addView(ui.space(.7f))
+        col.addView(ui.space(.6f))
 
         val timerHead = ui.hbox()
         val timerLabel = ui.label("")
@@ -372,8 +399,12 @@ class MainActivity : Activity() {
             col.addView(ui.text(m.name, 16f, if (selected) R.color.accent else R.color.fg, bold = true))
             col.addView(ui.text(m.parts.joinToString(" + ") { Rain.name(it.first) }, 12f, R.color.muted).apply { maxLines = 2 })
             row.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-            row.addView(ui.icon(R.drawable.ic_play_small, t(R.string.listen_x, m.name), 40, R.drawable.bg_widget_btn) {
-                pickSound("mix:${m.name}"); if (!Rain.playing) play()
+            val mid = "mix:${m.name}"
+            val mOn = Rain.playing && Rain.sound == mid
+            row.addView(ui.icon(if (mOn) R.drawable.ic_pause else R.drawable.ic_play_small,
+                if (mOn) t(R.string.stop) else t(R.string.listen_x, m.name), 40, R.drawable.bg_widget_btn) {
+                if (Rain.playing && Rain.sound == mid) stopRain() else { pickSound(mid); if (!Rain.playing) play() }
+                buildMixes()
             })
             row.addView(View(this), LinearLayout.LayoutParams(ui.dp(6), 1))
             row.addView(ui.icon(R.drawable.ic_nav_settings, t(R.string.edit_x, m.name), 40) {
@@ -384,6 +415,38 @@ class MainActivity : Activity() {
         mixBox.addView(ui.button(t(R.string.new_mix), primary = true) {
             startEditing(t(R.string.my_mix_n, Rain.mixes.size + 1), listOf(Rain.parts(Rain.sound).first().first to 1.0), null)
         }, ui.lp(top = 16))
+
+        // Mezclas que trae la app: se escuchan tal cual o se copian para cambiarlas.
+        mixBox.addView(ui.label(t(R.string.pm_title)), ui.lp(top = 24))
+        mixBox.addView(ui.text(t(R.string.pm_sub), 12f, R.color.muted), ui.lp(top = 2))
+        for (p in Rain.PRESETS_MIX) {
+            val id = "preset:${p.key}"
+            val pname = t(p.nameRes)
+            val row = ui.hbox().apply { setBackgroundResource(R.drawable.bg_card); setPadding(ui.dp(16), ui.dp(12), ui.dp(8), ui.dp(12)) }
+            val col = ui.vbox()
+            col.addView(ui.text(pname, 15f, if (Rain.sound == id) R.color.accent else R.color.fg, bold = true))
+            col.addView(ui.text(p.parts.joinToString(" + ") { Rain.name(it.first) }, 12f, R.color.muted).apply { maxLines = 2 })
+            row.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
+            val pOn = Rain.playing && Rain.sound == id
+            row.addView(ui.icon(if (pOn) R.drawable.ic_pause else R.drawable.ic_play_small,
+                if (pOn) t(R.string.stop) else t(R.string.listen_x, pname), 40, R.drawable.bg_widget_btn) {
+                if (Rain.playing && Rain.sound == id) stopRain() else { pickSound(id); if (!Rain.playing) play() }
+                buildMixes()
+            })
+            row.addView(View(this), LinearLayout.LayoutParams(ui.dp(6), 1))
+            row.addView(ui.icon(R.drawable.ic_add, t(R.string.pm_copy, pname), 40) {
+                startEditing(uniqueMixName(pname), p.parts, null)
+            }.apply { imageTintList = getColorStateList(R.color.accent_list) })
+            mixBox.addView(row, ui.lp(top = 8))
+        }
+    }
+
+    /** "Cabaña", y si ya hay una mezcla propia con ese nombre, "Cabaña 2", "Cabaña 3"... */
+    private fun uniqueMixName(base: String): String {
+        if (Rain.mixes.none { it.name == base }) return base
+        var n = 2
+        while (Rain.mixes.any { it.name == "$base $n" }) n++
+        return "$base $n"
     }
 
     private fun startEditing(name: String, parts: List<Pair<String, Double>>, original: String?) {
@@ -504,6 +567,16 @@ class MainActivity : Activity() {
                 Rain.nightTimer = it; changed()
             }, ui.lp(top = 6))
         })
+        acc.section(t(R.string.remind_section), {
+            if (Rain.remindEnabled) t(R.string.remind_on, Rain.fmtTime(Rain.remindHour, Rain.remindMinute), Rain.fmtDays(Rain.remindDays)) else t(R.string.off)
+        }, { b ->
+            b.addView(ui.toggle(t(R.string.enable), t(R.string.remind_sub), { Rain.remindEnabled }) { Rain.remindEnabled = it; changed() })
+            b.addView(ui.valueRow(t(R.string.time), { Rain.fmtTime(Rain.remindHour, Rain.remindMinute) }) {
+                pickTime(Rain.remindHour, Rain.remindMinute) { h, m -> Rain.remindHour = h; Rain.remindMinute = m; changed() }
+            }, ui.lp(top = 6))
+            b.addView(ui.days({ Rain.remindDays }) { Rain.remindDays = it; changed() }, ui.lp(top = 4))
+            b.addView(ui.button(t(R.string.remind_test)) { BedtimeReceiver.notify(this) }, ui.lp(top = 10).apply { width = -2 })
+        })
         acc.section(t(R.string.sleep_stats), {
             val s = SleepAnalyzer.summary(periodNights(), SleepCalc.targetHours(Rain.sleepGoal, Rain.age))
             when {
@@ -521,6 +594,11 @@ class MainActivity : Activity() {
             sleepText = ui.text("", 14f)
             b.addView(sleepText, ui.lp(top = 8))
             b.addView(ui.text(t(R.string.sleep_note), 12f, R.color.muted), ui.lp(top = 8))
+            b.addView(ui.button(t(R.string.csv_export) + plusTag()) {
+                if (!requirePlus()) return@button
+                if (nights.isEmpty()) { toast(t(R.string.ss_none)); return@button }
+                createDocument("text/csv", Backup.csvName(), REQ_CSV)
+            }, ui.lp(top = 10).apply { width = -2 })
         })
         acc.section(t(R.string.rain_stats), {
             val s = Stats.summary(Stats.load(this))
@@ -573,7 +651,11 @@ class MainActivity : Activity() {
         b.addView(ui.label(t(R.string.ramp)), ui.lp(top = 10))
         b.addView(ui.chips(Rain.RAMPS.map { it to (if (it == 0) t(R.string.at_once) else "$it min") }, { Rain.wakeRamp }) { Rain.wakeRamp = it; changed() }, ui.lp(top = 6))
         b.addView(ui.label(t(R.string.alarm_volume)), ui.lp(top = 10))
-        b.addView(ui.chips(Rain.WAKE_VOLUMES.map { it to "$it %" }, { Rain.wakeVolume }) { Rain.wakeVolume = it; changed() }, ui.lp(top = 6))
+        b.addView(ui.chips(Rain.WAKE_VOLUMES.map { it to Rain.pct(it) }, { Rain.wakeVolume }) { Rain.wakeVolume = it; changed() }, ui.lp(top = 6))
+        b.addView(ui.toggle(t(R.string.puzzle_toggle) + plusTag(), t(R.string.puzzle_sub), { Rain.wakePuzzle && Plus.active(this) }) {
+            if (it && !requirePlus()) { render(); return@toggle }
+            Rain.wakePuzzle = it; changed()
+        }, ui.lp(top = 10))
         b.addView(ui.button(t(R.string.test_alarm)) { AlarmService.test(this) }, ui.lp(top = 10).apply { width = -2 })
     }
 
@@ -912,7 +994,7 @@ class MainActivity : Activity() {
             b.addView(ui.text(t(R.string.open_note), 12f, R.color.muted), ui.lp(top = 8))
         })
         acc.section(t(R.string.pv_title), { if (Rain.phoneVolume == 0) t(R.string.pv_keep_s) else t(R.string.pv_sum, Rain.phoneVolume) }, { b ->
-            b.addView(ui.chips(Rain.PHONE_VOLUMES.map { it to (if (it == 0) t(R.string.pv_keep) else "$it %") }, { Rain.phoneVolume }) { Rain.phoneVolume = it; changed() })
+            b.addView(ui.chips(Rain.PHONE_VOLUMES.map { it to (if (it == 0) t(R.string.pv_keep) else Rain.pct(it)) }, { Rain.phoneVolume }) { Rain.phoneVolume = it; changed() })
             b.addView(ui.text(t(R.string.pv_note), 12f, R.color.muted), ui.lp(top = 8))
         })
         acc.section(t(R.string.hp_title), { if (Rain.stopOnUnplug) t(R.string.hp_stop_s) else t(R.string.hp_keep_s) }, { b ->
@@ -923,7 +1005,7 @@ class MainActivity : Activity() {
         acc.section(t(R.string.bs_title), { if (Rain.blackClock) t(R.string.bs_clock, Rain.blackDim) else t(R.string.bs_noclock) }, { b ->
             b.addView(ui.toggle(t(R.string.bs_show), t(R.string.bs_show_sub), { Rain.blackClock }) { Rain.blackClock = it; changed() })
             b.addView(ui.label(t(R.string.bs_bright)), ui.lp(top = 8))
-            b.addView(ui.chips(Rain.DIMS.map { it to "$it %" }, { Rain.blackDim }) { Rain.blackDim = it; changed() }, ui.lp(top = 6))
+            b.addView(ui.chips(Rain.DIMS.map { it to Rain.pct(it) }, { Rain.blackDim }) { Rain.blackDim = it; changed() }, ui.lp(top = 6))
             b.addView(ui.button(t(R.string.bs_test)) { showBlack() }, ui.lp(top = 10).apply { width = -2 })
         })
         acc.section(t(R.string.widget), { "${Rain.fmtMin(Rain.widgetMinutes)} · ${Rain.name(Rain.widgetSound)}" }, { b ->
@@ -936,11 +1018,146 @@ class MainActivity : Activity() {
         acc.section(t(R.string.voice_title), { t(R.string.how_to) }, { b ->
             b.addView(ui.text(t(R.string.voice_help), 13f, R.color.muted))
         })
+        acc.section(t(R.string.battery_title), {
+            t(if (batteryUnrestricted()) R.string.battery_ok else R.string.battery_optimized)
+        }, { b ->
+            b.addView(ui.text(t(R.string.battery_help) + "\n\n" + t(batteryBrandHelp()), 13f, R.color.muted))
+            b.addView(ui.button(t(R.string.battery_open), primary = true) { openBatterySettings() }, ui.lp(top = 10).apply { width = -2 })
+        })
+        acc.section(t(R.string.backup_title), { t(R.string.backup_sum) }, { b ->
+            b.addView(ui.text(t(R.string.backup_help), 13f, R.color.muted))
+            val row = ui.hbox()
+            row.addView(ui.button(t(R.string.backup_export), primary = true) { createDocument("application/json", Backup.fileName(), REQ_EXPORT) })
+            row.addView(View(this), LinearLayout.LayoutParams(ui.dp(8), 1))
+            row.addView(ui.button(t(R.string.backup_import)) { openDocument(REQ_IMPORT) })
+            b.addView(row, ui.lp(top = 10))
+        })
+        supportIdx = acc.section(t(R.string.support_title), {
+            when {
+                !Store.HAS_BILLING -> t(R.string.support_sum_free)
+                Plus.active(this) -> t(R.string.plus_active)
+                else -> t(R.string.support_sum)
+            }
+        }, { b -> supportBox = ui.vbox(); b.addView(supportBox); fillSupport() })
+        acc.section(t(R.string.about_title), { t(R.string.about_sum, appVersion()) }, { b ->
+            b.addView(ui.text(t(R.string.about_body), 13f, R.color.muted))
+            b.addView(ui.button(t(R.string.about_source)) { openUrl(Plus.REPO_URL) }, ui.lp(top = 10).apply { width = -1 })
+            b.addView(ui.button(t(R.string.about_issue)) { openUrl(Plus.ISSUES_URL) }, ui.lp(top = 6).apply { width = -1 })
+            b.addView(ui.button(t(R.string.about_privacy)) { openUrl(Plus.PRIVACY_URL) }, ui.lp(top = 6).apply { width = -1 })
+        })
         acc.section(t(R.string.credits), { t(R.string.credits_sum) }, { b ->
             b.addView(ui.text((Extra.SOUNDS.mapNotNull { s -> s.credit?.let { "• ${s.name}: $it" } } + Extra.PUBLIC.map { "• $it" })
                 .joinToString("\n") + "\n\n" + Extra.SOURCE, 12f, R.color.muted))
         })
+        settingsAcc = acc
         return acc.view
+    }
+
+    // ---------------------------------------------------------------- Plus, apoyo y "acerca de"
+
+    private fun appVersion(): String = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
+
+    /** " · Plus" junto al nombre de una función Plus (solo en la versión de Google Play). */
+    private fun plusTag() = if (Store.HAS_BILLING) "  · Plus" else ""
+
+    /** true si Plus está activo; si no, lleva a Ajustes > Apoyar con un aviso. */
+    private fun requirePlus(): Boolean {
+        if (Plus.active(this)) return true
+        toast(t(R.string.plus_needed))
+        showTab(4)
+        if (::settingsAcc.isInitialized) settingsAcc.open(supportIdx)
+        return false
+    }
+
+    /** Arma la sección "Apoyar": Plus y propinas en Google Play; en la versión libre, links al proyecto. */
+    private fun fillSupport() {
+        if (!::supportBox.isInitialized) return
+        val b = supportBox
+        b.removeAllViews()
+        if (!Store.HAS_BILLING) {
+            b.addView(ui.text(t(R.string.support_free), 13f, R.color.muted))
+            if (Plus.DONATE_URL.isNotEmpty()) b.addView(ui.button(t(R.string.donate), primary = true) { openUrl(Plus.DONATE_URL) }, ui.lp(top = 10).apply { width = -1 })
+            b.addView(ui.button(t(R.string.star_repo)) { openUrl(Plus.REPO_URL) }, ui.lp(top = 8).apply { width = -1 })
+            return
+        }
+        b.addView(ui.text(t(R.string.plus_what), 13f, R.color.muted))
+        if (Plus.active(this)) {
+            b.addView(ui.text(t(R.string.plus_active), 15f, R.color.accent, bold = true), ui.lp(top = 10))
+        } else {
+            val price = Store.price(Plus.PLUS)
+            b.addView(ui.button(if (price != null) t(R.string.plus_buy_price, price) else t(R.string.plus_buy), primary = true) {
+                if (!Store.buy(this, Plus.PLUS)) toast(t(R.string.store_unavailable))
+            }, ui.lp(top = 10).apply { width = -1 })
+        }
+        b.addView(ui.label(t(R.string.tips_title)), ui.lp(top = 16))
+        b.addView(ui.text(t(R.string.tips_sub), 12f, R.color.muted), ui.lp(top = 2))
+        val row = ui.hbox()
+        Plus.TIPS.forEachIndexed { i, id ->
+            if (i > 0) row.addView(View(this), LinearLayout.LayoutParams(ui.dp(8), 1))
+            row.addView(ui.button(Store.price(id) ?: listOf("☕", "☕☕", "☕☕☕")[i]) {
+                if (!Store.buy(this, id)) toast(t(R.string.store_unavailable))
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+        }
+        b.addView(row, ui.lp(top = 8))
+        if (!Store.ready()) b.addView(ui.text(t(R.string.store_unavailable), 12f, R.color.muted), ui.lp(top = 8))
+    }
+
+    private fun openUrl(url: String) {
+        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: ActivityNotFoundException) { toast(url) }
+    }
+
+    // ---------------------------------------------------------------- batería
+
+    private fun batteryUnrestricted() = getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+
+    /** Pasos según la marca del teléfono (son las que más cortan apps en segundo plano). */
+    private fun batteryBrandHelp(): Int = Build.MANUFACTURER.lowercase().let { m ->
+        when {
+            "samsung" in m -> R.string.battery_samsung
+            listOf("xiaomi", "redmi", "poco").any { it in m } -> R.string.battery_xiaomi
+            listOf("huawei", "honor").any { it in m } -> R.string.battery_huawei
+            listOf("oneplus", "oppo", "realme", "vivo").any { it in m } -> R.string.battery_oppo
+            else -> R.string.battery_other
+        }
+    }
+
+    /** Abre la lista de optimización de batería; si el teléfono no la tiene, la ficha de la app. */
+    private fun openBatterySettings() {
+        try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+        catch (e: Exception) {
+            try { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
+            catch (e2: ActivityNotFoundException) { }
+        }
+    }
+
+    // ---------------------------------------------------------------- archivos (copia de seguridad y CSV)
+
+    private fun createDocument(mime: String, name: String, req: Int) {
+        val i = Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime).putExtra(Intent.EXTRA_TITLE, name)
+        try { @Suppress("DEPRECATION") startActivityForResult(i, req) } catch (e: ActivityNotFoundException) { toast(t(R.string.no_file_picker)) }
+    }
+
+    private fun openDocument(req: Int) {
+        val i = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+        try { @Suppress("DEPRECATION") startActivityForResult(i, req) } catch (e: ActivityNotFoundException) { toast(t(R.string.no_file_picker)) }
+    }
+
+    private fun onDocument(req: Int, uri: Uri) {
+        when (req) {
+            REQ_EXPORT -> try { Backup.export(this, uri); toast(t(R.string.backup_saved)) } catch (e: Exception) { toast(t(R.string.backup_error)) }
+            REQ_CSV -> try { Backup.exportCsv(this, uri, nights); toast(t(R.string.csv_saved)) } catch (e: Exception) { toast(t(R.string.backup_error)) }
+            REQ_IMPORT -> dialog().setTitle(t(R.string.backup_import)).setMessage(t(R.string.backup_import_q))
+                .setPositiveButton(t(R.string.backup_replace)) { _, _ ->
+                    try {
+                        if (Rain.playing) stopRain()
+                        Backup.restore(this, uri)
+                        Rain.load(this); Scheduler.clearAdjusted(this); Scheduler.schedule(this); RainWidget.refresh(this)
+                        toast(t(R.string.backup_restored))
+                        recreate()
+                    } catch (e: IllegalArgumentException) { toast(t(R.string.backup_invalid)) }
+                    catch (e: Exception) { toast(t(R.string.backup_error)) }
+                }.setNegativeButton(t(R.string.cancel), null).show()
+        }
     }
 
     private fun langName(code: String) = if (code.isEmpty()) t(R.string.lang_system) else App.LANG_NAMES[code] ?: code
@@ -1165,6 +1382,11 @@ class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_EXPORT || requestCode == REQ_IMPORT || requestCode == REQ_CSV) {
+            val uri = data?.data
+            if (resultCode == RESULT_OK && uri != null) onDocument(requestCode, uri)
+            return
+        }
         if (requestCode == REQ_TONE) {
             if (resultCode != RESULT_OK) return
             @Suppress("DEPRECATION")
@@ -1203,5 +1425,8 @@ class MainActivity : Activity() {
         private const val REQ_VOICE = 41
         private const val REQ_NOTIF = 42
         private const val REQ_TONE = 43
+        private const val REQ_EXPORT = 44
+        private const val REQ_IMPORT = 45
+        private const val REQ_CSV = 46
     }
 }

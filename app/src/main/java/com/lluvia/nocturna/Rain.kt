@@ -15,6 +15,9 @@ data class Sound(val id: String, val nameRes: Int, val hintRes: Int, val group: 
 /** Una mezcla guardada: varias capas, cada una con su volumen (0..1). */
 data class Mix(val name: String, val parts: List<Pair<String, Double>>)
 
+/** Mezcla prearmada que trae la app (id "preset:<key>"); no se guarda ni se puede borrar. */
+data class Preset(val key: String, val nameRes: Int, val parts: List<Pair<String, Double>>)
+
 /** Estado compartido entre la pantalla, el servicio, el widget y las alarmas. */
 object Rain {
     val SOUNDS = listOf(
@@ -22,20 +25,20 @@ object Rain {
         Sound("ligera", R.string.snd_ligera, R.string.h_ligera, 0, "ligera"),
         Sound("goteo", R.string.snd_goteo, R.string.h_goteo, 0),
         Sound("suave", R.string.snd_suave, R.string.h_suave, 0),
-        Sound("lluvia_real", R.string.snd_lluvia_real, R.string.h_rec, 0, "lluvia_real"),
+        Sound("lluvia_real", R.string.snd_lluvia_real, R.string.h_rec_lluvia, 0, "lluvia_real"),
         Sound("ventana", R.string.snd_ventana, R.string.h_ventana, 0),
 
-        Sound("ventana_real", R.string.snd_ventana_real, R.string.h_rec, 1, "ventana_real"),
-        Sound("porche", R.string.snd_porche, R.string.h_rec, 1, "porche"),
-        Sound("pajaros", R.string.snd_pajaros, R.string.h_rec, 1, "pajaros"),
+        Sound("ventana_real", R.string.snd_ventana_real, R.string.h_rec_ventana, 1, "ventana_real"),
+        Sound("porche", R.string.snd_porche, R.string.h_rec_porche, 1, "porche"),
+        Sound("pajaros", R.string.snd_pajaros, R.string.h_rec_pajaros, 1, "pajaros"),
         Sound("carpa", R.string.snd_carpa, R.string.h_carpa, 1),
         Sound("bosque", R.string.snd_bosque, R.string.h_bosque, 1),
         Sound("techo", R.string.snd_techo, R.string.h_techo, 1),
 
         Sound("fuerte", R.string.snd_fuerte, R.string.h_fuerte, 2),
         Sound("tormenta", R.string.snd_tormenta, R.string.h_tormenta, 2),
-        Sound("tormenta_real", R.string.snd_tormenta_real, R.string.h_rec, 2, "tormenta_real"),
-        Sound("porche_trueno", R.string.snd_porche_trueno, R.string.h_rec, 2, "porche_trueno"),
+        Sound("tormenta_real", R.string.snd_tormenta_real, R.string.h_rec_tormenta, 2, "tormenta_real"),
+        Sound("porche_trueno", R.string.snd_porche_trueno, R.string.h_rec_porche_trueno, 2, "porche_trueno"),
 
         Sound("rosa", R.string.snd_rosa, R.string.h_rosa, 3),
         Sound("marron", R.string.snd_marron, R.string.h_marron, 3),
@@ -47,6 +50,14 @@ object Rain {
         Sound("grillos", R.string.snd_grillos, R.string.h_grillos, 3),
         Sound("truenos", R.string.snd_truenos, R.string.h_truenos, 3),
     ) + Extra.SOUNDS
+    /** Mezclas prearmadas (gratis), además de las que arma cada uno. */
+    val PRESETS_MIX = listOf(
+        Preset("cabana", R.string.pm_cabin, listOf("techo" to 1.0, "fogata" to .5, "truenos" to .35)),
+        Preset("camping", R.string.pm_camping, listOf("carpa_real" to 1.0, "grillos" to .35, "fogata" to .4)),
+        Preset("ciudad", R.string.pm_city, listOf("calle" to 1.0, "ventana" to .45)),
+        Preset("costa", R.string.pm_coast, listOf("mar" to .8, "suave" to .7, "viento" to .25)),
+        Preset("foco", R.string.pm_focus, listOf("marron" to .7, "ligera" to .6)),
+    )
     val GROUPS get() = listOf(t(R.string.grp_soft), t(R.string.grp_moderate), t(R.string.grp_heavy), t(R.string.grp_noise))
     val PRESETS = listOf(15, 30, 45, 60, 90, 0)
     const val MAX_MINUTES = 720
@@ -80,7 +91,7 @@ object Rain {
     @Volatile var blackDim = 25
     val DIMS = listOf(10, 25, 50)
     @Volatile var widgetMinutes = 30
-    /** "last" = la última que sonó; si no, el id del sonido o "mix:<nombre>". */
+    /** "last" = la última que sonó; si no, el id del sonido, "mix:<nombre>" o "preset:<key>". */
     @Volatile var widgetSound = "last"
     val WIDGET_MINUTES = listOf(15, 30, 45, 60, 90)
     @Volatile var statsEnabled = true
@@ -108,6 +119,8 @@ object Rain {
     @Volatile var wakeSmart = true
     /** Cuánto antes del límite puede sonar como mucho para caer al final de un ciclo. */
     @Volatile var wakeWindow = 45
+    /** Plus: para apagar la alarma hay que resolver una suma. */
+    @Volatile var wakePuzzle = false
     val RAMPS = listOf(0, 1, 3, 5)
     val WAKE_VOLUMES = listOf(60, 80, 100)
     val SNOOZES = listOf(5, 10, 15)
@@ -126,13 +139,22 @@ object Rain {
     val LATENCIES = listOf(5, 10, 15, 20, 30)
     val CYCLES = listOf(80, 90, 100)
 
+    /** Recordatorio de hora de acostarse: una notificación a la hora elegida. */
+    @Volatile var remindEnabled = false
+    @Volatile var remindHour = 23
+    @Volatile var remindMinute = 0
+    @Volatile var remindDays = 0x7F
+
     val mixes = ArrayList<Mix>()
 
     fun find(id: String) = SOUNDS.firstOrNull { it.id == id }
-    fun mix(id: String) = if (id.startsWith("mix:")) mixes.firstOrNull { it.name == id.substring(4) } else null
+    fun preset(id: String) = if (id.startsWith("preset:")) PRESETS_MIX.firstOrNull { it.key == id.substring(7) } else null
+    fun mix(id: String) = if (id.startsWith("mix:")) mixes.firstOrNull { it.name == id.substring(4) }
+        else preset(id)?.let { Mix(t(it.nameRes), it.parts) }
     fun name(id: String) = when {
         id == "last" -> t(R.string.last_used)
         id.startsWith("mix:") -> id.substring(4)
+        id.startsWith("preset:") -> preset(id)?.let { t(it.nameRes) } ?: id
         else -> find(id)?.name ?: id
     }
     fun exists(id: String) = find(id) != null || mix(id) != null
@@ -149,6 +171,9 @@ object Rain {
         m >= 60 -> "${m / 60} h"
         else -> "$m min"
     }
+
+    /** Porcentaje con el espacio que corresponde en cada idioma ("50%" en inglés, "50 %" en español). */
+    fun pct(n: Int) = t(R.string.pct, n)
 
     fun fmtFade(s: Int) = if (s < 60) "$s s" else "${s / 60} min"
     fun fmtTime(h: Int, m: Int) = String.format(java.util.Locale.US, "%02d:%02d", h, m)
@@ -186,6 +211,10 @@ object Rain {
         wakeRamp = p.getInt("wakeRamp2", 1); wakeVolume = p.getInt("wakeVolume2", 80)
         wakeVibrate = p.getBoolean("wakeVibrate", true); wakeSnooze = p.getInt("wakeSnooze", 10)
         wakeSmart = p.getBoolean("wakeSmart", true); wakeWindow = p.getInt("wakeWindow", 45)
+        wakePuzzle = p.getBoolean("wakePuzzle", false)
+        remindEnabled = p.getBoolean("remindEnabled", false)
+        remindHour = p.getInt("remindHour", 23); remindMinute = p.getInt("remindMinute", 0)
+        remindDays = p.getInt("remindDays", 0x7F)
         age = p.getInt("age", 0); sleepGoal = p.getFloat("sleepGoal", 8f).toDouble()
         latency = p.getInt("latency", 15); cycle = p.getInt("cycle", 90)
         calcMode = p.getInt("calcMode", 0); calcHour = p.getInt("calcHour", 23); calcMinute = p.getInt("calcMinute", 0)
@@ -204,7 +233,9 @@ object Rain {
             .putBoolean("wakeEnabled", wakeEnabled).putInt("wakeHour", wakeHour).putInt("wakeMinute", wakeMinute)
             .putInt("wakeDays", wakeDays).putString("wakeTone", wakeTone).putInt("wakeRamp2", wakeRamp)
             .putInt("wakeVolume2", wakeVolume).putBoolean("wakeVibrate", wakeVibrate).putInt("wakeSnooze", wakeSnooze)
-            .putBoolean("wakeSmart", wakeSmart).putInt("wakeWindow", wakeWindow)
+            .putBoolean("wakeSmart", wakeSmart).putInt("wakeWindow", wakeWindow).putBoolean("wakePuzzle", wakePuzzle)
+            .putBoolean("remindEnabled", remindEnabled).putInt("remindHour", remindHour)
+            .putInt("remindMinute", remindMinute).putInt("remindDays", remindDays)
             .putInt("age", age).putFloat("sleepGoal", sleepGoal.toFloat()).putInt("latency", latency).putInt("cycle", cycle)
             .putInt("calcMode", calcMode).putInt("calcHour", calcHour).putInt("calcMinute", calcMinute)
             .putString("mixes", mixesJson())

@@ -21,6 +21,7 @@ object Scheduler {
     private const val CODE_SHOW = 42
     private const val CODE_SNOOZE = 44
     private const val CODE_CHECK = 45
+    private const val CODE_REMIND = 46
 
     private fun pending(ctx: Context, action: String, code: Int) = PendingIntent.getForegroundService(
         ctx, code, Intent(ctx, RainService::class.java).setAction(action),
@@ -33,6 +34,10 @@ object Scheduler {
 
     private fun checkIntent(ctx: Context) = PendingIntent.getBroadcast(
         ctx, CODE_CHECK, Intent(ctx, CycleCheckReceiver::class.java),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    private fun remindIntent(ctx: Context) = PendingIntent.getBroadcast(
+        ctx, CODE_REMIND, Intent(ctx, BedtimeReceiver::class.java),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun showIntent(ctx: Context) =
@@ -76,7 +81,12 @@ object Scheduler {
         val night = pending(ctx, RainService.ACTION_NIGHT, CODE_NIGHT)
         val wake = ringIntent(ctx, CODE_WAKE, false)
         val check = checkIntent(ctx)
-        am.cancel(night); am.cancel(wake); am.cancel(check)
+        val remind = remindIntent(ctx)
+        am.cancel(night); am.cancel(wake); am.cancel(check); am.cancel(remind)
+        // Recordatorio de acostarse: no necesita ser exacto (ventana de 5 min), así no depende del permiso de alarmas exactas.
+        if (Rain.remindEnabled) next(Rain.remindHour, Rain.remindMinute, Rain.remindDays)?.let {
+            am.setWindow(AlarmManager.RTC_WAKEUP, it, 5 * MIN, remind)
+        }
         // Versión anterior: el despertador lo hacía el servicio de lluvia con el mismo código.
         am.cancel(pending(ctx, "com.lluvia.nocturna.WAKE", CODE_WAKE))
         if (!canSchedule(ctx)) return
@@ -138,5 +148,35 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, i: Intent) {
         Rain.load(ctx)
         Scheduler.schedule(ctx)
+    }
+}
+
+/** Recordatorio de hora de acostarse: una notificación con un botón para poner la lluvia. */
+class BedtimeReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, i: Intent) {
+        Rain.load(ctx)
+        if (Rain.remindEnabled) notify(ctx)
+        Scheduler.schedule(ctx) // el próximo día
+    }
+
+    companion object {
+        private const val CHANNEL = "recordatorio"
+        private const val NOTIF_ID = 31
+
+        fun notify(ctx: Context) {
+            val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+            if (nm.getNotificationChannel(CHANNEL) == null) nm.createNotificationChannel(
+                android.app.NotificationChannel(CHANNEL, t(R.string.remind_channel), android.app.NotificationManager.IMPORTANCE_DEFAULT))
+            val open = PendingIntent.getActivity(ctx, 70, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+            val play = PendingIntent.getForegroundService(ctx, 71,
+                Intent(ctx, RainService::class.java).setAction(RainService.ACTION_QUICK_PLAY), PendingIntent.FLAG_IMMUTABLE)
+            nm.notify(NOTIF_ID, android.app.Notification.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.drawable.ic_drop)
+                .setContentTitle(t(R.string.remind_title))
+                .setContentText(t(R.string.remind_text, Rain.name(Rain.sound)))
+                .setContentIntent(open).setAutoCancel(true)
+                .addAction(android.app.Notification.Action.Builder(null, t(R.string.remind_play), play).build())
+                .build())
+        }
     }
 }

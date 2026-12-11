@@ -9,7 +9,7 @@ Ya hecho:
 - [x] `targetSdk 36` (Android 16): Play lo exige a las apps nuevas desde el 31-08-2026.
 - [x] Gesto "atrás" adaptado a Android 16 (con targetSdk 36 ya no se llama a `onBackPressed`).
 - [x] Aviso con "Aceptar y continuar" antes de mandar al permiso de Acceso al uso (lo pide la política de datos de usuario).
-- [x] `bundleRelease` compila. Sin la llave sale **sin firmar** y Play no lo acepta. Con la llave sale firmado.
+- [x] `bundlePlayRelease` compila. Sin la llave sale **sin firmar** y Play no lo acepta. Con la llave sale firmado.
 - [x] Ícono de 512 × 512 y gráfico destacado de 1024 × 500 en `docs/img/`.
 - [x] Política de privacidad en `docs/privacidad.html` y `docs/privacy.html`, publicadas en el sitio.
 - [x] Textos de la ficha y respuestas a los formularios, más abajo.
@@ -51,10 +51,10 @@ Play usa "Firma de apps de Google Play": tu llave sirve para subir, y Google fir
 Desde Git Bash, con el mismo entorno que el build normal (ver `traspaso-lluvia-nocturna.md`):
 
 ```
-./gradlew clean bundleRelease
+./gradlew clean bundlePlayRelease
 ```
 
-Sale en `app/build/outputs/bundle/release/app-release.aab`. Ese es el archivo que se sube a Play Console.
+Sale en `app/build/outputs/bundle/playRelease/app-play-release.aab`. Ese es el archivo que se sube a Play Console.
 **Cada subida necesita un `versionCode` mayor** (`app/build.gradle.kts`).
 
 ## 4. Ficha de la tienda
@@ -134,6 +134,17 @@ Mensaje sugerido para los testers:
 > 3) Úsala alguna noche y no te salgas de la prueba hasta el DÍA.
 > Si algo falla o no se entiende, cuéntamelo. ¡Gracias!
 
+## 8b. Plus y propinas
+Solo la versión `play` usa Google Play Billing. La `foss` (GitHub) trae todo incluido y sin compras.
+1. Subir primero un AAB con Billing (`bundlePlayRelease`) a **prueba interna**: Play no deja crear productos in-app hasta que hay un AAB con la biblioteca.
+2. Configurar el **perfil de pagos** de la cuenta (Play Console → Configuración → Perfil de pagos).
+3. Crear en Monetizar → Productos → **Productos integrados**:
+   - `plus`: no consumible, ~4,99 USD (pago único).
+   - `tip_small`, `tip_medium`, `tip_large`: consumibles, 1 / 3 / 5 USD.
+4. Agregar **testers de licencia** (Configuración → Pruebas de licencia) para probar compras sin cobrar.
+5. **Seguridad de los datos:** las compras las procesa Google; la app no recopila ni comparte datos. Revisar si Play pide declarar "Historial de compras" y responder en consecuencia.
+6. La versión `play` quita los permisos INTERNET y ACCESS_NETWORK_STATE (`app/src/play/AndroidManifest.xml`). Si las compras fallaran en la prueba cerrada, hay que volver a ponerlos y actualizar la política de privacidad y la ficha de Seguridad de los datos.
+
 ## 9. Después de publicar
 - Las acciones de "Ok Google" (`res/xml/shortcuts.xml`) pueden tardar unos días en activarse.
-- Para cada actualización: subir `versionCode` y `versionName`, `./gradlew clean bundleRelease` y subir a la pista que toque.
+- Para cada actualización: subir `versionCode` y `versionName`, `./gradlew clean bundlePlayRelease` y subir a la pista que toque.

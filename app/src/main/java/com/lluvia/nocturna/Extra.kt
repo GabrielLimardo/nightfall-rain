@@ -12,15 +12,15 @@ object Extra {
     val SOUNDS = listOf(
         Sound("gotera_real", R.string.snd_gotera_real, R.string.h_gotera_real, 0, "gotera_real",
             "“Regen met druipwater”, Beeld en Geluid, $BYSA3"),
-        Sound("carpa_real", R.string.snd_carpa_real, R.string.h_rec, 1, "carpa_real",
+        Sound("carpa_real", R.string.snd_carpa_real, R.string.h_rec_carpa, 1, "carpa_real",
             "“Regen in de tent”, luc de bruijn, $BY3"),
-        Sound("tejas", R.string.snd_tejas, R.string.h_rec, 1, "tejas",
+        Sound("tejas", R.string.snd_tejas, R.string.h_rec_tejas, 1, "tejas",
             "“Regen op een pannendak”, Beeld en Geluid, $BYSA3"),
-        Sound("calle", R.string.snd_calle, R.string.h_rec, 1, "calle",
+        Sound("calle", R.string.snd_calle, R.string.h_rec_calle, 1, "calle",
             "“Het kletteren van regen op straat”, Beeld en Geluid, $BYSA3"),
-        Sound("lamina_real", R.string.snd_lamina_real, R.string.h_rec, 1, "lamina_real",
+        Sound("lamina_real", R.string.snd_lamina_real, R.string.h_rec_lamina, 1, "lamina_real",
             "“Lluvia en techo de lamina”, Doggo19292, $BYSA4"),
-        Sound("tormenta_ciudad", R.string.snd_tormenta_ciudad, R.string.h_rec, 2, "tormenta_ciudad",
+        Sound("tormenta_ciudad", R.string.snd_tormenta_ciudad, R.string.h_rec_tormenta_ciudad, 2, "tormenta_ciudad",
             "“Distant storm in the city (5)”, Matucha, $BY3"),
     )
 

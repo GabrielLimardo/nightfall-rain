@@ -87,6 +87,9 @@
 - **Pantalla negra** para dormir, con un reloj muy tenue que cambia de sitio. Ideal para pantallas OLED.
 - **Atajos:** widget, botón en Ajustes rápidos, "Ok Google" y comandos de voz en 6 idiomas.
 - **Auriculares:** si se desconectan, el sonido se detiene para que no salga de golpe por el altavoz.
+- **Copia de seguridad:** exporta e importa tus ajustes, mezclas y estadísticas a un archivo que elijas.
+- **Mezclas sugeridas** para empezar y **recordatorio para acostarte**.
+- **Ayuda de batería por marca:** cómo evitar que el teléfono mate la alarma y la lluvia.
 
 ## Despertar por ciclos
 
@@ -241,6 +244,11 @@ El resto de los sonidos se generan en el teléfono (síntesis en tiempo real).
 
 ## Versiones
 
+**2.5** (diciembre de 2026)
+- Copia de seguridad: exportar e importar (ajustes, mezclas y estadísticas).
+- Mezclas sugeridas, recordatorio para acostarse y ayuda de batería por marca de teléfono.
+- Nightfall Plus en Google Play (pago único, opcional) y propinas; la versión libre incluye todo.
+
 **2.4** (diciembre de 2026)
 - La app está en 6 idiomas: inglés, español, alemán, italiano, francés y portugués, con selector en Ajustes › Idioma.
 - Comandos de voz en los 6 idiomas.
@@ -260,6 +268,6 @@ El resto de los sonidos se generan en el teléfono (síntesis en tiempo real).
 ---
 
 ## Código abierto
-Nightfall Rain es software libre bajo la [GPL-3.0](LICENSE). El código Android está en `app/`, la página en [`docs/`](docs/) y las versiones descargables en [Releases](https://github.com/GabrielLimardo/nightfall-rain/releases). Las grabaciones de audio conservan sus propias licencias: ver [NOTICE](NOTICE.md). ¿Querés ayudar? Leé [CONTRIBUTING](CONTRIBUTING.md) y abrí un [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
+Nightfall Rain es software libre bajo la [GPL-3.0](LICENSE). Se compila en dos variantes: `foss` (el APK de GitHub, sin bibliotecas de Google y con todo incluido) y `play` (Google Play Billing para Plus y propinas). El APK de GitHub sale de `assembleFossRelease`. El código Android está en `app/`, la página en [`docs/`](docs/) y las versiones descargables en [Releases](https://github.com/GabrielLimardo/nightfall-rain/releases). Las grabaciones de audio conservan sus propias licencias: ver [NOTICE](NOTICE.md). ¿Querés ayudar? Leé [CONTRIBUTING](CONTRIBUTING.md) y abrí un [issue](https://github.com/GabrielLimardo/nightfall-rain/issues).
 
 <sub>Este repositorio también contiene la [ficha de Google Play](docs/ficha-play.md).</sub>
