@@ -594,10 +594,13 @@ class MainActivity : Activity() {
             sleepText = ui.text("", 14f)
             b.addView(sleepText, ui.lp(top = 8))
             b.addView(ui.text(t(R.string.sleep_note), 12f, R.color.muted), ui.lp(top = 8))
-            b.addView(ui.button(t(R.string.csv_export) + plusTag()) {
-                if (!requirePlus()) return@button
-                if (nights.isEmpty()) { toast(t(R.string.ss_none)); return@button }
-                createDocument("text/csv", Backup.csvName(), REQ_CSV)
+            b.addView(ui.hbox().apply {
+                addView(ui.button(t(R.string.csv_export)) {
+                    if (!requirePlus()) return@button
+                    if (nights.isEmpty()) { toast(t(R.string.ss_none)); return@button }
+                    createDocument("text/csv", Backup.csvName(), REQ_CSV)
+                })
+                addView(plusBadge(), LinearLayout.LayoutParams(-2, -2).apply { marginStart = ui.dp(8) })
             }, ui.lp(top = 10).apply { width = -2 })
         })
         acc.section(t(R.string.rain_stats), {
@@ -652,7 +655,7 @@ class MainActivity : Activity() {
         b.addView(ui.chips(Rain.RAMPS.map { it to (if (it == 0) t(R.string.at_once) else "$it min") }, { Rain.wakeRamp }) { Rain.wakeRamp = it; changed() }, ui.lp(top = 6))
         b.addView(ui.label(t(R.string.alarm_volume)), ui.lp(top = 10))
         b.addView(ui.chips(Rain.WAKE_VOLUMES.map { it to Rain.pct(it) }, { Rain.wakeVolume }) { Rain.wakeVolume = it; changed() }, ui.lp(top = 6))
-        b.addView(ui.toggle(t(R.string.puzzle_toggle) + plusTag(), t(R.string.puzzle_sub), { Rain.wakePuzzle && Plus.active(this) }) {
+        b.addView(ui.toggle(t(R.string.puzzle_toggle), t(R.string.puzzle_sub), { Rain.wakePuzzle && Plus.active(this) }, badge = plusBadge()) {
             if (it && !requirePlus()) { render(); return@toggle }
             Rain.wakePuzzle = it; changed()
         }, ui.lp(top = 10))
@@ -1062,7 +1065,12 @@ class MainActivity : Activity() {
     private fun appVersion(): String = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
 
     /** " · Plus" junto al nombre de una función Plus (solo en la versión de Google Play). */
-    private fun plusTag() = if (Store.HAS_BILLING) "  · Plus" else ""
+    private fun plusBadge(): View = ui.badge(when {
+        !Store.HAS_BILLING -> t(R.string.plus_badge_included)
+        Plus.state(this) == Plus.State.PURCHASED -> "PLUS"
+        Plus.state(this) == Plus.State.LOCKED -> "PLUS"
+        else -> t(R.string.plus_badge_free)
+    })
 
     /** true si Plus está activo; si no, lleva a Ajustes > Apoyar con un aviso. */
     private fun requirePlus(): Boolean {

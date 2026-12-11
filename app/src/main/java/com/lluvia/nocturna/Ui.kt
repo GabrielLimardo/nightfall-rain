@@ -64,11 +64,24 @@ class Ui(val ctx: Context) {
         return HorizontalScrollView(ctx).apply { isHorizontalScrollBarEnabled = false; addView(row) }
     }
 
+    /** Etiqueta chica tipo píldora (por ejemplo "PLUS · gratis por ahora"). */
+    fun badge(s: String) = text(s, 10f, R.color.accent, bold = true).apply {
+        letterSpacing = .06f
+        background = android.graphics.drawable.GradientDrawable().apply {
+            setColor(ctx.getColor(R.color.accent_soft)); cornerRadius = dp(10).toFloat(); setStroke(dp(1), ctx.getColor(R.color.accent))
+        }
+        setPadding(dp(8), dp(2), dp(8), dp(2))
+    }
+
     /** Interruptor con texto y explicación opcional. */
-    fun toggle(name: String, help: String? = null, get: () -> Boolean, set: (Boolean) -> Unit): View {
+    fun toggle(name: String, help: String? = null, get: () -> Boolean, badge: View? = null, set: (Boolean) -> Unit): View {
         val box = hbox()
         val col = vbox()
-        col.addView(text(name, 15f))
+        if (badge == null) col.addView(text(name, 15f))
+        else col.addView(hbox().apply {
+            addView(text(name, 15f), LinearLayout.LayoutParams(wrap, wrap))
+            addView(badge, LinearLayout.LayoutParams(wrap, wrap).apply { marginStart = dp(8) })
+        })
         if (help != null) col.addView(text(help, 12f, R.color.muted))
         box.addView(col, LinearLayout.LayoutParams(0, wrap, 1f))
         val sw = Switch(ctx).apply {

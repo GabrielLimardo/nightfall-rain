@@ -466,4 +466,6 @@
     <string name="plus_free_now">Plus is free for everyone for now. Enjoy it!</string>
     <string name="plus_grace_sum">Plus free until %1$s</string>
     <string name="plus_grace">Plus is now a one-time purchase. Since you already had the app, you keep it free until %1$s.</string>
+    <string name="plus_badge_free">PLUS · free for now</string>
+    <string name="plus_badge_included">PLUS · included</string>
 </resources>
