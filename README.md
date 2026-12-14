@@ -180,7 +180,7 @@ The app **has no internet permission**: it can't send anything.
 ## Privacy
 Everything (settings, mixes, rain and sleep statistics) is stored **only on the phone**. No accounts, no ads and no
 analytics. Delete it all from *Sleep › Rain statistics › Delete statistics* or by uninstalling.
-Full policy: **[privacy](https://gabriellimardo.github.io/nightfall-rain/privacy.html)** ([español](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)).
+Full policy: **[privacy](https://gabriellimardo.github.io/nightfall-rain/privacy.html)** · **[terms of use](https://gabriellimardo.github.io/nightfall-rain/terms.html)** (Plus and refunds are handled by Google Play) ([español](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)).
 
 ## FAQ
 

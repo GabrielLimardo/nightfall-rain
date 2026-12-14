@@ -194,7 +194,7 @@ La app **no tiene permiso de internet**: no puede enviar nada.
 ## Privacidad
 Todo (ajustes, mezclas, estadísticas de lluvia y de sueño) se guarda **solo en el teléfono**. Sin cuentas, sin
 anuncios y sin analíticas. Se borra todo desde *Sueño › Estadísticas de la lluvia › Borrar estadísticas* o al
-desinstalar. Política completa: **[privacidad](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)** ([English](https://gabriellimardo.github.io/nightfall-rain/privacy.html)).
+desinstalar. Política completa: **[privacidad](https://gabriellimardo.github.io/nightfall-rain/privacidad.html)** · **[términos de uso](https://gabriellimardo.github.io/nightfall-rain/terminos.html)** (Plus y reembolsos los gestiona Google Play) ([English](https://gabriellimardo.github.io/nightfall-rain/privacy.html)).
 
 ## Preguntas frecuentes
 

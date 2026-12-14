@@ -11,3 +11,6 @@ its Settings. If you redistribute the app or the recordings, keep those credits 
 The other sounds are generated in real time by the app and are part of the source code.
 
 The screenshots and promotional images in `docs/img/` are part of the project and follow the same GPL-3.0 license as the code.
+
+## Third-party libraries
+The `play` flavor (Google Play) uses the [Google Play Billing Library](https://developer.android.com/google/play/billing) for Plus and tips (Apache License 2.0, plus the Android Software Development Kit License terms). The `foss` flavor (GitHub APK) contains no Google libraries.
