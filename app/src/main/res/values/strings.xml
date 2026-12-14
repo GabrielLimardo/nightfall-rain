@@ -475,4 +475,7 @@
     <string name="w_minutes">%d min</string>
     <string name="w_nap_label">Nap / Sleep</string>
     <string name="w_nap_description">Two buttons: a 20-minute nap with an alarm at the end, or 30 minutes of rain that turns off by itself</string>
+    <string name="wipe_all">Delete all my data</string>
+    <string name="wipe_all_q">Delete all data on this phone (mixes, settings, alarms, rain and sleep statistics) and set the app back to a fresh install? Alarms will be cancelled and the app will close. Your Plus purchase is kept. This can\'t be undone.</string>
+    <string name="wipe_done">All data deleted</string>
 </resources>

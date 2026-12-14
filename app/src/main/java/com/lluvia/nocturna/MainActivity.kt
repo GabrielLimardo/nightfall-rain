@@ -635,8 +635,32 @@ class MainActivity : Activity() {
                     .setPositiveButton(t(R.string.delete)) { _, _ -> Stats.clear(this); SleepLog.clear(this); nights = emptyList(); refreshStats(); refreshSleep(); render() }
                     .setNegativeButton(t(R.string.cancel), null).show()
             }, ui.lp(top = 8).apply { width = -2 })
+            b.addView(ui.button(t(R.string.wipe_all)) {
+                dialog().setTitle(t(R.string.wipe_all)).setMessage(t(R.string.wipe_all_q))
+                    .setPositiveButton(t(R.string.delete)) { _, _ -> wipeAll() }
+                    .setNegativeButton(t(R.string.cancel), null).show()
+            }, ui.lp(top = 8).apply { width = -2 })
         })
         return acc.view
+    }
+
+    /** Borra todos los datos locales (menos el estado de compra), cancela alarmas y reinicia la app. */
+    private fun wipeAll() {
+        RainService.stop(this)
+        Rain.playing = false; Rain.endAt = 0L
+        stopService(Intent(this, AlarmService::class.java))
+        Scheduler.cancelNap(this); Scheduler.cancelSnooze(this)
+        // Con todo apagado, schedule() cancela el inicio nocturno, el despertador y el recordatorio.
+        Rain.nightEnabled = false; Rain.wakeEnabled = false; Rain.remindEnabled = false
+        Scheduler.schedule(this)
+        DataWipe.wipe(this)
+        RainWidget.refresh(this)
+        toast(t(R.string.wipe_done))
+        // Los ajustes viven en memoria: se reinicia el proceso para volver a los valores de fábrica.
+        window.decorView.postDelayed({
+            finishAndRemoveTask()
+            android.os.Process.killProcess(android.os.Process.myPid())
+        }, 900)
     }
 
     // ---------------------------------------------------------------- despertador

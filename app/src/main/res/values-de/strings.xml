@@ -456,4 +456,7 @@
     <string name="w_minutes">%d Min.</string>
     <string name="w_nap_label">Nickerchen / Schlafen</string>
     <string name="w_nap_description">Zwei Tasten: 20 Minuten Nickerchen mit Wecker am Ende oder 30 Minuten Regen, der sich von selbst ausschaltet</string>
+    <string name="wipe_all">Alle meine Daten löschen</string>
+    <string name="wipe_all_q">Alle Daten auf diesem Handy (Mischungen, Einstellungen, Wecker, Regen- und Schlafstatistiken) löschen und die App zurücksetzen? Wecker werden abgebrochen und die App wird geschlossen. Dein Plus-Kauf bleibt erhalten. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="wipe_done">Alle Daten gelöscht</string>
 </resources>

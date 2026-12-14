@@ -456,4 +456,7 @@
     <string name="w_minutes">%d min</string>
     <string name="w_nap_label">Soneca / Dormir</string>
     <string name="w_nap_description">Dois botões: soneca de 20 minutos com alarme no fim, ou 30 minutos de chuva que se desliga sozinha</string>
+    <string name="wipe_all">Apagar todos os meus dados</string>
+    <string name="wipe_all_q">Apagar todos os dados deste celular (misturas, ajustes, alarmes e estatísticas de chuva e sono) e deixar o app como recém-instalado? Os alarmes serão cancelados e o app será fechado. Sua compra do Plus é mantida. Não dá para desfazer.</string>
+    <string name="wipe_done">Dados apagados</string>
 </resources>

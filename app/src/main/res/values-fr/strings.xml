@@ -456,4 +456,7 @@
     <string name="w_minutes">%d min</string>
     <string name="w_nap_label">Sieste / Dormir</string>
     <string name="w_nap_description">Deux boutons : une sieste de 20 minutes avec alarme à la fin, ou 30 minutes de pluie qui s\'éteint toute seule</string>
+    <string name="wipe_all">Supprimer toutes mes données</string>
+    <string name="wipe_all_q">Supprimer toutes les données de ce téléphone (mélanges, réglages, alarmes, statistiques de pluie et de sommeil) et remettre l\'appli à zéro ? Les alarmes seront annulées et l\'appli se fermera. Votre achat Plus est conservé. C\'est irréversible.</string>
+    <string name="wipe_done">Données supprimées</string>
 </resources>

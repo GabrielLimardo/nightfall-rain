@@ -456,4 +456,7 @@
     <string name="w_minutes">%d min</string>
     <string name="w_nap_label">Pisolino / Dormire</string>
     <string name="w_nap_description">Due pulsanti: pisolino di 20 minuti con sveglia alla fine, oppure 30 minuti di pioggia che si spegne da sola</string>
+    <string name="wipe_all">Elimina tutti i miei dati</string>
+    <string name="wipe_all_q">Eliminare tutti i dati di questo telefono (mix, impostazioni, sveglie, statistiche di pioggia e sonno) e riportare l\'app allo stato iniziale? Le sveglie saranno annullate e l\'app si chiuderà. L\'acquisto di Plus viene mantenuto. Non si può annullare.</string>
+    <string name="wipe_done">Dati eliminati</string>
 </resources>

@@ -456,4 +456,7 @@
     <string name="w_minutes">%d min</string>
     <string name="w_nap_label">Siesta / Dormir</string>
     <string name="w_nap_description">Dos botones: siesta de 20 minutos con alarma al final, o 30 minutos de lluvia que se apaga sola</string>
+    <string name="wipe_all">Borrar todos mis datos</string>
+    <string name="wipe_all_q">¿Borrar todos los datos de este teléfono (mezclas, ajustes, alarmas y estadísticas de lluvia y sueño) y dejar la app como recién instalada? Se cancelarán las alarmas y la app se cerrará. Tu compra de Plus se conserva. No se puede deshacer.</string>
+    <string name="wipe_done">Datos borrados</string>
 </resources>
