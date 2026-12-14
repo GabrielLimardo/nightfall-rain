@@ -19,6 +19,11 @@ enum class QuickMode(val minutes: Int, val alarm: Boolean, val code: String) {
 
     companion object {
         const val EXTRA = "preset"
+        /** Modo en curso (lo pone el servicio al arrancar desde un botón y lo borra al apagarse); null si no hay. */
+        @Volatile var active: QuickMode? = null
+        /** Minutos que faltan, redondeando hacia arriba (queda "1 min" hasta el último segundo); nunca negativo. */
+        fun minutesLeft(endAt: Long, now: Long): Int = ((maxOf(0L, endAt - now) + 59_999) / 60_000).toInt()
+
         fun from(code: String?) = values().firstOrNull { it.code == code }
     }
 }

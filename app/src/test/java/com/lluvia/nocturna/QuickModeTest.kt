@@ -32,4 +32,11 @@ class QuickModeTest {
         assertNull(QuickMode.from(null))
         assertNull(QuickMode.from("otro"))
     }
+
+    @Test fun minutosQueFaltanSeRedondeanHaciaArriba() {
+        assertEquals(20, QuickMode.minutesLeft(20 * min, 0L))
+        assertEquals(20, QuickMode.minutesLeft(20 * min, 1L))
+        assertEquals(1, QuickMode.minutesLeft(10_000L, 0L))
+        assertEquals(0, QuickMode.minutesLeft(0L, 5_000L))
+    }
 }

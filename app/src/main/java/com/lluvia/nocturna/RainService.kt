@@ -112,11 +112,18 @@ class RainService : Service() {
                 Scheduler.cancelNap(this)
                 p.alarmAt(now)?.let { Scheduler.nap(this, it) }
                 startPlaying()
+                QuickMode.active = p
+                RainWidget.refresh(this); NapWidget.refresh(this)
+                // Aviso de que empezó (desde el widget no hay otra señal).
+                android.widget.Toast.makeText(this, p.alarmAt(now)?.let {
+                    t(R.string.preset_started_alarm, p.title, java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(it)))
+                } ?: t(R.string.preset_started_plain, p.title, p.minutes), android.widget.Toast.LENGTH_LONG).show()
             }
             ACTION_UPDATE -> applyState()
             ACTION_ADD15 -> addMinutes(15)
             ACTION_LAYER -> intent.getStringExtra("id")?.let { if (engineOn) engine.setGain(it, intent.getDoubleExtra("gain", 1.0)) }
             ACTION_WIDGET_PLAY -> {
+                QuickMode.active = null
                 if (!Rain.playing && !engineOn) Rain.load(this) // la app puede estar cerrada
                 Rain.sound = Rain.resolve(Rain.widgetSound)
                 Rain.timerMinutes = Rain.widgetMinutes
@@ -124,10 +131,12 @@ class RainService : Service() {
                 startPlaying()
             }
             ACTION_QUICK_PLAY -> {
+                QuickMode.active = null
                 if (!Rain.playing && !engineOn) { Rain.load(this); Rain.endAt = 0L }
                 startPlaying()
             }
             ACTION_NIGHT -> {
+                QuickMode.active = null
                 Rain.load(this)
                 Scheduler.schedule(this) // programa la próxima noche
                 if (engineOn) return START_NOT_STICKY // ya suena: no se interrumpe
@@ -136,7 +145,7 @@ class RainService : Service() {
                 Rain.endAt = if (Rain.nightTimer > 0) System.currentTimeMillis() + Rain.nightTimer * 60_000L else 0L
                 startPlaying()
             }
-            else -> startPlaying()
+            else -> { QuickMode.active = null; startPlaying() }
         }
         return START_NOT_STICKY
     }
@@ -221,6 +230,7 @@ class RainService : Service() {
         startedAt = 0L
         Rain.playing = false
         Rain.endAt = 0L
+        QuickMode.active = null
         // El widget, la noche o "+15 min" solo valen para esta vez: se vuelve al temporizador guardado.
         Rain.timerMinutes = Rain.defaultTimer
         engine.stop()
@@ -234,6 +244,7 @@ class RainService : Service() {
         stopForeground(STOP_FOREGROUND_REMOVE)
         lastNotifText = ""
         RainWidget.refresh(this)
+        NapWidget.refresh(this)
         RainTile.refresh(this)
         stopSelf()
     }
@@ -329,6 +340,7 @@ class RainService : Service() {
         val text = Rain.name(Rain.sound) + statusText()
         if (text == lastNotifText) return
         RainWidget.refresh(this)
+        NapWidget.refresh(this)
         RainTile.refresh(this)
         lastNotifText = text
         getSystemService(NotificationManager::class.java).notify(NOTIF_ID, buildNotification())

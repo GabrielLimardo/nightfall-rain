@@ -459,4 +459,6 @@
     <string name="wipe_all">Borrar todos mis datos</string>
     <string name="wipe_all_q">¿Borrar todos los datos de este teléfono (mezclas, ajustes, alarmas y estadísticas de lluvia y sueño) y dejar la app como recién instalada? Se cancelarán las alarmas y la app se cerrará. Tu compra de Plus se conserva. No se puede deshacer.</string>
     <string name="wipe_done">Datos borrados</string>
+    <string name="preset_started_alarm">%1$s iniciada · la alarma suena a las %2$s</string>
+    <string name="preset_started_plain">%1$s iniciado · %2$d min de lluvia y se apaga sola</string>
 </resources>

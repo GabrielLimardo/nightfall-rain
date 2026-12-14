@@ -459,4 +459,6 @@
     <string name="wipe_all">Elimina tutti i miei dati</string>
     <string name="wipe_all_q">Eliminare tutti i dati di questo telefono (mix, impostazioni, sveglie, statistiche di pioggia e sonno) e riportare l\'app allo stato iniziale? Le sveglie saranno annullate e l\'app si chiuderà. L\'acquisto di Plus viene mantenuto. Non si può annullare.</string>
     <string name="wipe_done">Dati eliminati</string>
+    <string name="preset_started_alarm">%1$s avviato · la sveglia suona alle %2$s</string>
+    <string name="preset_started_plain">%1$s avviato · %2$d min di pioggia, poi si spegne</string>
 </resources>
