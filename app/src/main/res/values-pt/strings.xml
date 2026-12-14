@@ -449,4 +449,11 @@
     <string name="plus_grace">Plus agora é uma compra única. Como você já tinha o app, continua grátis para você até %1$s.</string>
     <string name="plus_badge_free">PLUS · grátis por enquanto</string>
     <string name="plus_badge_included">PLUS · incluído</string>
+    <string name="preset_nap">Soneca</string>
+    <string name="preset_sleep">Dormir</string>
+    <string name="preset_sub_alarm">%d min · com alarme</string>
+    <string name="preset_sub_plain">%d min · sem alarme</string>
+    <string name="w_minutes">%d min</string>
+    <string name="w_nap_label">Soneca / Dormir</string>
+    <string name="w_nap_description">Dois botões: soneca de 20 minutos com alarme no fim, ou 30 minutos de chuva que se desliga sozinha</string>
 </resources>

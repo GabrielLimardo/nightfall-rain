@@ -35,8 +35,15 @@ class RainService : Service() {
         const val ACTION_NIGHT = "com.lluvia.nocturna.NIGHT"
         /** Cambia el volumen de una capa de la mezcla mientras suena (mezclador). */
         const val ACTION_LAYER = "com.lluvia.nocturna.LAYER"
+        /** Siesta o Dormir (extra [QuickMode.EXTRA]): lluvia con su duración y, en la siesta, alarma al terminar. */
+        const val ACTION_PRESET = "com.lluvia.nocturna.PRESET"
         private const val CHANNEL = "lluvia"
         private const val NOTIF_ID = 7
+
+        fun presetIntent(ctx: Context, p: QuickMode) =
+            Intent(ctx, RainService::class.java).setAction(ACTION_PRESET).putExtra(QuickMode.EXTRA, p.code)
+
+        fun preset(ctx: Context, p: QuickMode) = ctx.startForegroundService(presetIntent(ctx, p))
 
         fun play(ctx: Context) = ctx.startForegroundService(Intent(ctx, RainService::class.java).setAction(ACTION_PLAY))
 
@@ -93,7 +100,19 @@ class RainService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            ACTION_STOP -> { stopReason = Stats.MANUAL; stopAll(); return START_NOT_STICKY }
+            ACTION_STOP -> { Scheduler.cancelNap(this); stopReason = Stats.MANUAL; stopAll(); return START_NOT_STICKY }
+            ACTION_PRESET -> {
+                val p = QuickMode.from(intent.getStringExtra(QuickMode.EXTRA)) ?: return START_NOT_STICKY
+                if (!Rain.playing && !engineOn) Rain.load(this) // la app puede estar cerrada
+                val now = System.currentTimeMillis()
+                // Misma mezcla que el widget de 30 min: la última que sonó (o la elegida para el widget).
+                Rain.sound = Rain.resolve(Rain.widgetSound)
+                Rain.timerMinutes = p.minutes
+                Rain.endAt = p.endAt(now)
+                Scheduler.cancelNap(this)
+                p.alarmAt(now)?.let { Scheduler.nap(this, it) }
+                startPlaying()
+            }
             ACTION_UPDATE -> applyState()
             ACTION_ADD15 -> addMinutes(15)
             ACTION_LAYER -> intent.getStringExtra("id")?.let { if (engineOn) engine.setGain(it, intent.getDoubleExtra("gain", 1.0)) }

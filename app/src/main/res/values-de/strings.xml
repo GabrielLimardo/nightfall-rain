@@ -449,4 +449,11 @@
     <string name="plus_grace">Plus ist jetzt ein einmaliger Kauf. Da du die App schon hattest, bleibt es für dich bis %1$s kostenlos.</string>
     <string name="plus_badge_free">PLUS · vorerst gratis</string>
     <string name="plus_badge_included">PLUS · inklusive</string>
+    <string name="preset_nap">Nickerchen</string>
+    <string name="preset_sleep">Schlafen</string>
+    <string name="preset_sub_alarm">%d Min. · mit Wecker</string>
+    <string name="preset_sub_plain">%d Min. · ohne Wecker</string>
+    <string name="w_minutes">%d Min.</string>
+    <string name="w_nap_label">Nickerchen / Schlafen</string>
+    <string name="w_nap_description">Zwei Tasten: 20 Minuten Nickerchen mit Wecker am Ende oder 30 Minuten Regen, der sich von selbst ausschaltet</string>
 </resources>

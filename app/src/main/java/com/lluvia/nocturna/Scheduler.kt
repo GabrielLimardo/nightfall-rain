@@ -22,6 +22,7 @@ object Scheduler {
     private const val CODE_SNOOZE = 44
     private const val CODE_CHECK = 45
     private const val CODE_REMIND = 46
+    private const val CODE_NAP = 47
 
     private fun pending(ctx: Context, action: String, code: Int) = PendingIntent.getForegroundService(
         ctx, code, Intent(ctx, RainService::class.java).setAction(action),
@@ -94,6 +95,7 @@ object Scheduler {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, it, night)
         }
         val now = System.currentTimeMillis()
+        restoreNap(ctx, now)
         val at = nextWake(ctx, now) ?: return
         // Se muestra como alarma del sistema (icono de reloj) y suena aunque el teléfono esté en reposo.
         am.setAlarmClock(AlarmManager.AlarmClockInfo(at, showIntent(ctx)), wake)
@@ -110,6 +112,29 @@ object Scheduler {
     fun adjusted(ctx: Context) = prefs(ctx).getLong("wakeAdjusted", 0L)
     fun setAdjusted(ctx: Context, at: Long) = prefs(ctx).edit().putLong("wakeAdjusted", at).apply()
     fun clearAdjusted(ctx: Context) = setAdjusted(ctx, 0L)
+
+    // ---------------------------------------------------------------- siesta (alarma al terminar la lluvia)
+
+    private fun napAt(ctx: Context) = prefs(ctx).getLong("napAt", 0L)
+
+    /** Alarma de la siesta: usa el mismo despertador (tono, volumen, vibración, posponer) a la hora [at]. */
+    fun nap(ctx: Context, at: Long) {
+        prefs(ctx).edit().putLong("napAt", at).apply()
+        if (!canSchedule(ctx)) return
+        ctx.getSystemService(AlarmManager::class.java)
+            .setAlarmClock(AlarmManager.AlarmClockInfo(at, showIntent(ctx)), ringIntent(ctx, CODE_NAP, true))
+    }
+
+    fun cancelNap(ctx: Context) {
+        ctx.getSystemService(AlarmManager::class.java).cancel(ringIntent(ctx, CODE_NAP, true))
+        prefs(ctx).edit().remove("napAt").apply()
+    }
+
+    /** Tras reiniciar o cambiar la hora la alarma se pierde: si la siesta sigue pendiente, se vuelve a poner. */
+    private fun restoreNap(ctx: Context, now: Long) {
+        val at = napAt(ctx)
+        if (at > now) nap(ctx, at) else if (at != 0L) prefs(ctx).edit().remove("napAt").apply()
+    }
 
     // ---------------------------------------------------------------- posponer
 

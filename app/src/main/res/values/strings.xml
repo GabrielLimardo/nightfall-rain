@@ -468,4 +468,11 @@
     <string name="plus_grace">Plus is now a one-time purchase. Since you already had the app, you keep it free until %1$s.</string>
     <string name="plus_badge_free">PLUS · free for now</string>
     <string name="plus_badge_included">PLUS · included</string>
+    <string name="preset_nap">Nap</string>
+    <string name="preset_sleep">Sleep</string>
+    <string name="preset_sub_alarm">%d min · with alarm</string>
+    <string name="preset_sub_plain">%d min · no alarm</string>
+    <string name="w_minutes">%d min</string>
+    <string name="w_nap_label">Nap / Sleep</string>
+    <string name="w_nap_description">Two buttons: a 20-minute nap with an alarm at the end, or 30 minutes of rain that turns off by itself</string>
 </resources>

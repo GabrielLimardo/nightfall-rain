@@ -449,4 +449,11 @@
     <string name="plus_grace">Plus ora è un acquisto unico. Visto che avevi già l\'app, resta gratis per te fino al %1$s.</string>
     <string name="plus_badge_free">PLUS · gratis per ora</string>
     <string name="plus_badge_included">PLUS · incluso</string>
+    <string name="preset_nap">Pisolino</string>
+    <string name="preset_sleep">Dormire</string>
+    <string name="preset_sub_alarm">%d min · con sveglia</string>
+    <string name="preset_sub_plain">%d min · senza sveglia</string>
+    <string name="w_minutes">%d min</string>
+    <string name="w_nap_label">Pisolino / Dormire</string>
+    <string name="w_nap_description">Due pulsanti: pisolino di 20 minuti con sveglia alla fine, oppure 30 minuti di pioggia che si spegne da sola</string>
 </resources>

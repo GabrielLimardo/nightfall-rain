@@ -290,6 +290,23 @@ class MainActivity : Activity() {
         col.addView(countText, ui.lp(top = 12))
         col.addView(ui.space(.6f))
 
+        // Siesta (20 min con alarma) y Dormir (30 min sin alarma): un toque y suena.
+        val presets = ui.hbox()
+        QuickMode.values().forEachIndexed { i, p ->
+            val b = ui.vbox(12).apply {
+                gravity = Gravity.CENTER
+                setBackgroundResource(if (p.alarm) R.drawable.bg_preset_nap else R.drawable.bg_preset_sleep)
+                isClickable = true; isFocusable = true
+                contentDescription = p.title + ", " + p.subtitle
+                setOnClickListener { startPreset(p) }
+            }
+            b.addView(ui.text(p.title, 17f, if (p.alarm) R.color.ink else R.color.fg, bold = true, serif = true))
+            b.addView(ui.text(p.subtitle, 12f, if (p.alarm) R.color.ink else R.color.muted), ui.lp(top = 2))
+            presets.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = ui.dp(10) })
+        }
+        col.addView(presets, ui.lp(top = 4))
+        col.addView(ui.space(.6f))
+
         val timerHead = ui.hbox()
         val timerLabel = ui.label("")
         timerHead.addView(timerLabel, LinearLayout.LayoutParams(0, -2, 1f))
@@ -1293,6 +1310,15 @@ class MainActivity : Activity() {
         Rain.save(this)
         if (Rain.timerMinutes > 0 && Rain.endAt == 0L) Rain.endAt = System.currentTimeMillis() + Rain.timerMinutes * 60_000L
         RainService.play(this)
+        Rain.playing = true
+        render()
+    }
+
+    private fun startPreset(p: QuickMode) {
+        RainService.preset(this, p)
+        Rain.sound = Rain.resolve(Rain.widgetSound)
+        Rain.timerMinutes = p.minutes
+        Rain.endAt = p.endAt(System.currentTimeMillis())
         Rain.playing = true
         render()
     }
