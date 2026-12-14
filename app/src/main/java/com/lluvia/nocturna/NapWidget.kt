@@ -5,11 +5,12 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.widget.RemoteViews
 
 /**
  * Widget pequeño con dos botones: Siesta (20 min con alarma) y Dormir (30 min sin alarma).
- * El botón del modo en curso se ilumina y muestra cuánto falta, así se ve que empezó.
+ * El botón del modo en curso se ilumina, muestra cuánto falta y sirve para parar.
  */
 class NapWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
@@ -42,10 +43,18 @@ class NapWidget : AppWidgetProvider() {
             val text = if (active == p && Rain.endAt > 0) {
                 t(R.string.w_left_short, Rain.fmtMin(QuickMode.minutesLeft(Rain.endAt, System.currentTimeMillis())))
             } else t(R.string.w_minutes, p.minutes)
-            v.setTextViewText(sub, text)
-            v.setContentDescription(btn, p.title + ", " + (if (active == p) text else p.subtitle))
-            v.setOnClickPendingIntent(btn, PendingIntent.getForegroundService(
-                ctx, code, RainService.presetIntent(ctx, p), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            if (active == p) {
+                // El botón del modo en curso se vuelve "parar": tocarlo apaga la lluvia (y cancela la alarma de la siesta).
+                v.setTextViewText(sub, "■ $text")
+                v.setContentDescription(btn, p.title + ", " + text + ", " + t(R.string.stop))
+                v.setOnClickPendingIntent(btn, PendingIntent.getService(
+                    ctx, code, Intent(ctx, RainService::class.java).setAction(RainService.ACTION_STOP), flags))
+            } else {
+                v.setTextViewText(sub, text)
+                v.setContentDescription(btn, p.title + ", " + p.subtitle)
+                v.setOnClickPendingIntent(btn, PendingIntent.getForegroundService(ctx, code, RainService.presetIntent(ctx, p), flags))
+            }
         }
     }
 }
